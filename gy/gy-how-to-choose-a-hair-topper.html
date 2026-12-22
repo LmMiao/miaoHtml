@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <link rel="stylesheet" href="../css/uikit.min.css" type="text/css">
+    <script src="../js/uikit.min.js"></script>
+    <script src="../js/uikit-icons.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
+    <script>
+        $(function () {
+            $(".faq-cont");
+            $(".faq-ttl").click(function () {
+                $(this).toggleClass("open").next().slideToggle("fast");
+            });
+        });
+    </script>
+    <style>
+        .b-w1200 {
+            width: 1200px;
+            margin: 0 auto;
+        }
+
+        #Faq {
+            width: 1200px;
+            margin: 0 auto;
+        }
+
+        .faq-show {
+            height: 510px;
+            background-image: url("https://data.goodyardhair.com/data/images/faq/show.jpg");
+            background-color: #59493f;
+            background-repeat: no-repeat;
+            background-position: center center;
+            filter: "progid:DXImageTransform.Microsoft.AlphaImageLoader(sizingMethod='scale')" \9;
+            -moz-background-size: 100% 100% \9;
+            background-size: 100% 100% \9;
+            background-size: cover;
+            -moz-background-size: cover;
+            -webkit-background-size: cover;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .faq-side {
+            width: 18%;
+            float: left;
+        }
+
+        .faq-side li {
+            margin-bottom: 10px;
+        }
+
+        .faq-side li a {
+            background-color: #9A8775;
+            display: block;
+            text-decoration: none;
+            color: #ffffff;
+            padding: 10px 15px;
+            font-size: 114.285%;
+
+        }
+
+        .faq-side li.uk-active a {
+            background-color: #D0994F !important;
+        }
+
+        .faq-main {
+            width: 80%;
+            font-size: 128.571%;
+            padding: 30px;
+            background-color: #fff;
+            float: right
+        }
+
+        .faq-main .ttl {
+            font-size: 120%;
+            border-bottom: #9a8775 solid 2px;
+            padding-bottom: 2px;
+            margin-bottom: 15px;
+            color: #59493f;
+        }
+
+        .faq-ttl {
+            background: #9a8775 url("https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico-arrow06.png?w=30&h=17") no-repeat 98% center;
+            padding: 10px 10px 10px 50px;
+            color: #ffffff;
+            border-radius: 5px;
+            position: relative;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .faq-ttl.open {
+            background-image: url("https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico-arrow04.png?w=30&h=17")
+        }
+
+        .faq-ttl span {
+            background-color: #d0994f;
+            width: 30px;
+            height: 30px;
+            line-height: 33px;
+            text-align: center;
+            font-size: 120%;
+            display: block;
+            border-radius: 50%;
+            position: absolute;
+            left: 10px;
+            top: 8px;
+        }
+
+        .faq-cont {
+            display: none;
+            padding: 12px 20px 12px 55px;
+            background-color: #efebe7;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .faq-cont dt {
+            background-color: #9a8775;
+            width: 30px;
+            height: 30px;
+            line-height: 33px;
+            text-align: center;
+            font-size: 120%;
+            display: block;
+            border-radius: 5px;
+            position: absolute;
+            left: 10px;
+            top: 8px;
+            color: #ffffff;
+        }
+
+        .faq-cont ol {
+            margin-top: 10px;
+        }
+
+        .faq-cont li {
+            list-style-type: disc;
+            margin-left: 25px;
+        }
+
+        .faq-down {
+            padding-left: 0 !important;
+        }
+
+        .faq-down li {
+            margin-bottom: 10px;
+        }
+
+        .faq-down li a {
+            border-radius: 5px;
+            display: block;
+            color: #ffffff;
+            padding: 10px 15px 10px 55px;
+            text-decoration: none;
+            background: #9a8775 url("https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico-down.png?w=100&h=100") no-repeat 0.8em center;
+            background-size: auto 25px;
+        }
+
+        .faq-down li a:hover {
+            filter: alpha(opacity=60);
+            -moz-opacity: 0.6;
+            opacity: 0.6;
+        }
+
+        .faq-down li:last-child {
+            margin-bottom: 0;
+        }
+
+        #mask_shadow {
+            display: none;
+            opacity: 0;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, .5);
+        }
+
+        #PopupBox {
+            display: none;
+            opacity: 0;
+            position: fixed;
+            z-index: 99999;
+            top: 30% !important;
+            width: 290px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            font-size: 110%;
+        }
+
+        #PopupBox .title {
+            position: relative;
+            width: 100%;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background-color: rgb(89, 73, 63);
+            color: #FFFFFF;
+        }
+
+        #PopupBox .ico-must {
+            color: #FF0000;
+        }
+
+        #PopupBox table {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        #PopupBox th {
+            padding: 5px 10px;
+            text-align: left;
+            font-weight: normal;
+        }
+
+        #PopupBox td {
+            padding: 5px 10px 5px 0;
+        }
+
+        #PopupBox .box-txt {
+            height: 30px;
+            line-height: 30px;
+            width: 185px;
+        }
+
+        #PopupBox select.box-txt {
+            width: auto;
+            height: 30px;
+            line-height: 30px;
+            margin-left: 10px;
+        }
+
+        #PopupBox .btn-cancel,
+        #PopupBox .btn-submit {
+            width: 50%;
+            height: 35px;
+            line-height: 35px;
+            display: block;
+        }
+
+        #PopupBox .btn-cancel {
+            background-color: #cccccc;
+            text-align: center;
+            color: #666666;
+            cursor: pointer;
+        }
+
+        #PopupBox .btn-cancel:hover {
+            background-color: #ACACAC;
+        }
+
+        #PopupBox .btn-submit {
+            float: right;
+        }
+
+        #PopupBox .btn-submit input {
+            width: 100%;
+            height: 35px;
+            line-height: 35px;
+            border: none;
+            background-color: #9a8775;
+            color: #FFFFFF;
+            cursor: pointer;
+        }
+
+        #PopupBox .btn-submit input:hover {
+            background-color: #D0994F;
+        }
+
+
+        #PopupBox .cont {
+            width: 100%;
+            background-color: #FFFFFF;
+            padding-top: 10px;
+        }
+
+        #sample_subscribe {
+            display: none;
+        }
+
+        #HowToOrder {
+            width: 1200px;
+            margin: 0 auto;
+        }
+
+        #HowToOrder h2 {
+            font-size: 357.142%;
+            text-align: center;
+            padding: 3% 0 10px 0;
+            margin-bottom: 30px;
+        }
+
+        #HowToOrder h2 span {
+            display: inline-block;
+            border-bottom: #333333 solid 2px;
+        }
+
+        #HowToOrder .item {
+            padding-left: 60px;
+            position: relative;
+            line-height: 1.8em;
+            padding-bottom: 30px;
+            font-size: 114.285%;
+        }
+
+        #HowToOrder .item .sttl {
+            font-size: 110%;
+            font-weight: bold;
+            padding-bottom: 5px;
+            color: #9a8775;
+        }
+
+        #HowToOrder .item p {
+            line-height: 1.8em;
+        }
+
+        #HowToOrder .item .ico {
+            display: block;
+            position: absolute;
+            left: 0;
+            top: -12px;
+        }
+
+        #HowToOrder .item a {
+            color: #d0994f;
+        }
+
+        #HowToOrder .item a:hover {
+            text-decoration: none;
+        }
+
+        #HowToOrder .item dl {
+            padding: 0 0 0 15px;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        #HowToOrder .item dt {
+            line-height: 1.8em;
+        }
+
+        #HowToOrder .item dd {
+            line-height: 1.8em;
+            padding-top: 5px;
+        }
+
+        #HowToOrder .item dd img {
+            display: inline-block;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        #HowToOrder .info {
+            margin: 20px 0 20px 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            border: #9a8775 solid 2px;
+            display: inline-block;
+            padding: 15px 20px;
+            background-color: #FFFFFF;
+        }
+
+        #Newtofaq h3 {
+            background-color: #b4a593;
+            border-left: 9px solid #474645;
+            color: white;
+            margin-bottom: 20px;
+            font-size: 150%;
+            font-weight: normal;
+            padding: 6px 0 6px 15px;
+            margin-top: 30px;
+        }
+
+        #Newtofaq .sub-box iframe {
+            width: 100%;
+        }
+
+        #Newtofaq .size-list {
+            padding-left: 9.167%;
+        }
+
+        #Newtofaq .size-list dt {
+            position: relative;
+            font-size: 120%;
+            padding-bottom: 5px;
+        }
+
+        #Newtofaq .size-list .ico-step {
+            width: 8.26%;
+            position: absolute;
+            left: -10%;
+        }
+
+        #Newtofaq .form table {
+            width: 100%;
+            border-top: #959595 solid 1px;
+            border-left: #959595 solid 1px;
+            margin-bottom: 30px;
+        }
+
+        #Newtofaq .form th {
+            border-bottom: #959595 solid 1px;
+            border-right: #959595 solid 1px;
+            background-color: #ede8e3;
+            padding: 10px;
+            text-align: center;
+        }
+
+        #Newtofaq .form td {
+            text-align: center;
+            background-color: white;
+            border-bottom: #959595 solid 1px;
+            border-right: #959595 solid 1px;
+            padding: 10px;
+        }
+
+        #Newtofaq .form td img {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        #Newtofaq .form-list {
+            width: 100%;
+            border-top: #959595 solid 1px;
+            border-left: #959595 solid 1px;
+            background-color: #e8e8e8;
+            margin-bottom: 10px;
+        }
+
+        #Newtofaq .form-list th {
+            border-bottom: #959595 solid 1px;
+            border-right: #959595 solid 1px;
+            padding: 10px 15px;
+            text-align: right;
+        }
+
+        #Newtofaq .form-list td {
+            border-bottom: #959595 solid 1px;
+            border-right: #959595 solid 1px;
+            padding: 10px 15px;
+        }
+
+        #Newtofaq .form-list tr:nth-child(even) {
+            background-color: white;
+        }
+
+        #Newtofaq .form .side-pic {
+            display: block;
+            margin: 0 auto;
+        }
+
+        #Newtofaq .cap-box {
+            border-top: #6b6b6b solid 1px;
+            margin-top: 15px;
+            padding-top: 20px;
+        }
+
+        #Newtofaq .cap-box .ttl {
+            font-size: 150%;
+            color: #6d4945;
+            display: block;
+            padding-bottom: 5px;
+        }
+
+        #Newtofaq a {
+            text-decoration: underline;
+        }
+
+        #Newtofaq a:hover {
+            filter: alpha(opacity=60);
+            -moz-opacity: 0.6;
+            opacity: 0.6;
+        }
+
+        #Newtofaq .density-list dt {
+            font-size: 120%;
+        }
+
+        .side-pic-list {
+            width: 100%;
+            padding-left: 0 !important;
+        }
+
+        .side-pic-list li {
+            width: 18.5%;
+            margin-right: 1.875%;
+            float: left;
+            margin-top: 20px;
+        }
+
+        .side-pic-list li:last-child {
+            margin-right: 0;
+        }
+
+        @media all and (max-width: 1640px) {}
+
+        @media all and (max-width: 1399px) {
+            .faq-show {
+                height: 400px;
+            }
+        }
+
+        @media all and (max-width: 1199px) {
+
+
+            .b-w1200 {
+                width: auto;
+                padding-right: 15px;
+                padding-left: 15px;
+            }
+
+            #Faq {
+                width: auto;
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+
+            .faq-side {
+                width: 100%;
+            }
+
+            .faq-side li {
+                width: 32%;
+                margin-right: 2%;
+                margin-bottom: 15px;
+                float: left;
+            }
+
+            .faq-side li:last-child {
+                margin-right: 0;
+            }
+
+            .faq-main {
+                width: auto;
+                padding: 20px;
+            }
+
+            #HowToOrder {
+                width: auto;
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+
+
+        @media all and (max-width: 767px) {
+            .faq-side li {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 10px;
+                float: none;
+            }
+
+            .faq-ttl {
+                background-size: 15px auto;
+                padding: 7px 25px 7px 38px;
+            }
+
+            .faq-ttl span {
+                width: 25px;
+                height: 25px;
+                line-height: 27px;
+                left: 7px;
+                top: 5px;
+            }
+
+            #Faq {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .faq-main {
+                padding: 15px;
+                font-size: 100%;
+            }
+
+            #HowToOrder h2 {
+                font-size: 260%;
+                margin-bottom: 20px;
+            }
+
+            #HowToOrder .item {
+                padding-left: 50px;
+                line-height: 1.6em;
+                padding-bottom: 20px;
+            }
+
+            #HowToOrder .item p {
+                line-height: 1.6em;
+            }
+
+            #HowToOrder .item .ico {
+                width: 35px;
+                height: auto;
+                top: -8px;
+            }
+
+            #HowToOrder .info {
+                margin-left: 0;
+            }
+
+            #Newtofaq h3 {
+                font-size: 150%;
+            }
+
+            #Newtofaq .b-w42r,
+            #Newtofaq .b-w54r {
+                width: auto;
+            }
+
+            #Newtofaq .b-w54r {
+                margin-bottom: 20px;
+            }
+
+            #Newtofaq .b-w42r.floatR {
+                float: none !important;
+            }
+
+            #Newtofaq .form {
+                overflow: auto;
+            }
+
+            #Newtofaq .form table {
+                width: 700px;
+                margin: 0 auto;
+            }
+
+            #Newtofaq .form-list th {
+                width: 100%;
+                float: left;
+                text-align: left;
+                padding-bottom: 5px;
+                border-bottom: #c9c9c9 dashed 1px;
+            }
+
+            #Newtofaq .form-list td {
+                width: 100%;
+                float: left;
+                padding-top: 5px;
+            }
+
+            #Newtofaq .cap-box .floatR {
+                margin-bottom: 15px;
+            }
+
+            #Newtofaq .side-pic-list {
+                width: 100%;
+            }
+
+            #Newtofaq .side-pic-list li {
+                width: 49%;
+                margin-right: 2%;
+            }
+
+            #Newtofaq .side-pic-list li:nth-child(2n+0) {
+                margin-right: 0;
+            }
+
+            #Newtofaq .size-list {
+                padding-left: 0;
+            }
+
+            #Newtofaq .size-list .ico-step {
+                position: static;
+                width: 60px;
+                display: block;
+            }
+        }
+
+        @media all and (max-width: 440px) {
+            #HowToOrder h2 {
+                font-size: 160%;
+                margin-bottom: 10px;
+            }
+        }
+
+        @media screen and (min-width: 768px) {
+
+
+            #Newtofaq .sub-box {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+            }
+
+            #Newtofaq .sub-box .b-w42r {
+                width: 50%;
+                flex-shrink: 0;
+            }
+
+            #Newtofaq .b-w54r {
+                max-width: calc(50% - 30px);
+                flex-shrink: 0;
+                margin-right: 30px;
+            }
+        }
+    </style>
+    <div id="Newtofaq" class="b-w1200">
+        <p>Choosing the right hair topper is essential for achieving natural-looking coverage, comfortable wear, and
+            seamless integration with your client’s existing hair. </p>
+        <p>For salon professionals and hair replacement specialists, selecting a suitable hair topper involves assessing
+            the client’s hair loss pattern, coverage needs, existing hair, lifestyle, and preferred application method.
+        </p>
+        <p>At Goodyard Hair, we support professionals with a wide range of human hair toppers and flexible customization
+            options, helping you deliver personalized hair loss and hair enhancement solutions to your clients.
+        </p>
+
+        <h3 title="Measure a Client’s Hair Loss Area">Measure a Client’s Hair Loss Area</h3>
+        <p>Before selecting a hair topper, assess your client’s hair loss pattern, the area requiring coverage, the
+            condition of their existing hair, and scalp sensitivity.
+        </p>
+        <p>Using a flexible measuring tape, measure the widest part of the thinning area from side to side and
+            the longest part from front to back, following the natural contour of the scalp.
+        </p>
+        <p>These measurements provide a starting point for determining the appropriate base size. The final base
+            dimensions should also take into account the intended application method, attachment points, and the
+            client’s available natural hair.</p>
+        <div class="sub-box">
+            <div class="b-w54r">
+                <img loading="lazy"
+                    src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/img01.png?w=500&h=334"
+                    alt="width length">
+            </div>
+            <div class=" b-w42r">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/74XndWKQgdo?si=5oe8b_9pTh5YQ_3z"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <h3 title="Choose the Right Base Size">Choose the Right Base Size</h3>
+        <div style="display: flex; justify-content: center;">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/qKnOexJc4TQ?si=D-MZ6ci3t-7XP0yB"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p><strong>To choose the right base size</strong>, you need to add one inch onto both the width and length
+            measurements you just wrote down. Be sure to choose a topper base size that is larger than the actual area
+            of your client’s hair loss. If you can't find a hair topper base with the exact measurements you're looking
+            for, go for the next size up to be safe.</p>
+        <div style="margin: 0 auto;max-width: 1026px;">
+            <div><img loading="lazy"
+                    src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/img02.png?w=1026&h=335"
+                    alt="Choose the Right Base Size"></div><br>
+            <div><img loading="lazy"
+                    src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/img03_17.jpg?w=1026&h=448"
+                    alt="Choose the Right Base Size"></div>
+        </div>
+
+        <h3 title="Select the base type you prefer">Select the base type you prefer</h3>
+        <p>For people purchasing a Hair Topper for the first time, it can be useful to become familiar with the
+            different types of hair topper bases to help you choose an ideal hair topper. At Goodyard, we offer four
+            different types of bases in our Hair Topper collection. Each of the base types have different pros and cons.
+        </p>
+        <div class="form">
+            <table cellpadding="0" cellspacing="0">
+                <tr>
+                    <th colspan="5" style="background-color: #d9cbbe;" class="f_s120r">Features of the Different Base
+                        Types</th>
+                </tr>
+                <tr>
+                    <th width="20%">BASE TYPE</th>
+                    <th width="20%">SKIN BASE</th>
+                    <th width="20%">SILK BASE</th>
+                    <th width="20%">MONO BASE</th>
+                    <th>LACE BASE</th>
+                </tr>
+                <tr>
+                    <td>KNOTS</td>
+                    <td>NO</td>
+                    <td>NO</td>
+                    <td>YES</td>
+                    <td>YES</td>
+                </tr>
+                <tr>
+                    <td>HAIR RETURN</td>
+                    <td>NO</td>
+                    <td>YES</td>
+                    <td>YES</td>
+                    <td>YES</td>
+                </tr>
+                <tr>
+                    <td>DURABLE</td>
+                    <td><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"></td>
+                    <td><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"></td>
+                    <td><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"></td>
+                    <td><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"></td>
+                </tr>
+                <tr>
+                    <td>BREATHABLE</td>
+                    <td><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"></td>
+                    <td><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"></td>
+                    <td><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"></td>
+                    <td><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"><img loading="lazy"
+                            src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico.png?w=23&h=21"
+                            alt="ico"></td>
+                </tr>
+            </table>
+        </div>
+
+        <h3 title="Choose the Right Hair Color">Choose the Right Hair Color</h3>
+        <p>A successful color match is essential for seamless integration between the hair topper and your client’s
+            natural hair.</p>
+        <p>When selecting a shade, consider the overall color level, undertone, root color, highlights, lowlights, and
+            gray percentage. Pay particular attention to the natural hair surrounding the topper, as these areas play an
+            important role in achieving a seamless blend.</p>
+        <p>Use the Goodyard Hair Color Ring to compare shades under natural or neutral lighting. If a standard shade
+            does not meet your client’s needs, we can create custom hair colors, including rooted shades, highlights,
+            balayage, and personalized gray blends, subject to production feasibility.</p>
+        <div class="sub-box">
+            <div class="b-w54r">
+                <a href="/pages/color-charts#Women"><img loading="lazy"
+                        src="https://img-va.myshopline.com/image/store/1690851318558/-1-106.png?w=500&h=334" width="500"
+                        height="334" alt="WOMEN HAIR COLOR"></a>
+            </div>
+            <div class=" b-w42r">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/vZEyKqRYHVM?si=pYyNM5PL4qHWqFMQ"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+        <h3 title="Choose the Right Hair Texture">Choose the Right Hair Texture</h3>
+        <p>Select a hair texture that complements your client’s natural hair to achieve seamless integration.</p>
+        <p>In addition to straight, wavy, or curly patterns, consider the thickness of individual hair strands,
+            natural
+            movement, volume, and the client’s daily styling routine.</p>
+        <p>When a standard texture is not suitable, contact Goodyard Hair to discuss available hair materials
+            and custom
+            texture options that may better meet your client’s requirements.</p>
+        <div class="sub-box">
+            <div class="b-w54r">
+                <img src="https://img-va.myshopline.com/image/store/1690851318558/image-979.jpeg?w=296&h=346"
+                    width="296" height="346" alt="Hair Topper Texture">
+            </div>
+            <div class=" b-w42r">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/m693xBX72nY?si=-eCdvexiT3REtSxp"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <h3 title="Choose the Right Hair Color">Choose the Right Hair Length</h3>
+        <p><img loading="lazy"
+                src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/img04.jpg?w=1199&h=621"
+                alt="WOMEN HAIR COLOR"></p>
+        <p>Hair topper length should be selected based on the client’s existing hairstyle, the placement of the topper,
+            the desired finished look, and the amount of blending or cutting required.</p>
+        <p>The topper does not necessarily need to be the same length as the client’s natural hair. Shorter lengths can
+            create natural layers, while longer lengths provide greater flexibility for professional cutting and
+            customization.
+        </p>
+        <p>Also consider how wave and curl patterns affect the visible length of the hair.
+        </p>
+
+        <h3 title="Choose the Right Hair Length">Choose the Right Hair Density</h3>
+        <table cellspacing="0" cellpadding="0" class="form-list">
+            <tr>
+                <th width="200px">Extra light 50%</th>
+                <td>This has too thin density</td>
+            </tr>
+            <tr>
+                <th>Light 80%</th>
+                <td>It is extra light density. Here, when the hair is parted it shows the scalp, making your hair look
+                    unreal.</td>
+            </tr>
+            <tr>
+                <th>Light to medium 100%</th>
+                <td>This hair density is like the above one, when the hair is parted it shows the scalp. But this hair
+                    best suits the 65+ women.</td>
+            </tr>
+            <tr>
+                <th>Medium 130%</th>
+                <td>It is the regular hair density. Nowadays in trend in the wig market.</td>
+            </tr>
+        </table>
+        <p>Still not sure how to choose? Contact us by sending your email to <a
+                href="mailto:support@goodyardhair.com">support@goodyardhair.com</a> with a clear photo to show your bio
+            hair situation.</p>
+    </div>
+    <div class="index-home-sns">
+        <h2 class="home-ttl uk-text-center" title="FOLLOW OUR CHANNELS"><span>FOLLOW OUR CHANNELS</span></h2>
+        <p class="uk-text-center">Join our community of over 120K loyal customers and passionate fans on social
+            media.<br>Be part of the excitement as we share our latest product updates and developments with you.</p>
+        <div class="index-home-sns-list">
+            <a href="https://www.facebook.com/goodyardhair" target="_blank"><img loading="lazy"
+                    src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico-fb.png?w=50&h=50"
+                    alt="facebook" width="50" height="50"></a>
+            <a href="https://www.youtube.com/user/goodyarhair/featured" target="_blank"><img loading="lazy"
+                    src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico-yt.png?w=50&h=50"
+                    alt="youtube" width="50" height="50"></a>
+            <a href="https://www.instagram.com/goodyardhairofficial/" target="_blank"><img loading="lazy"
+                    src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/ico-ins.png?w=50&h=50"
+                    alt="instagram" width="50" height="50"></a>
+        </div>
+        <ul id="foot_contact" uk-grid="" class="uk-flex-center uk-margin-remove-bottom uk-grid-small uk-grid">
+            <li class="uk-first-column"><a href="https://api.whatsapp.com/send?phone=16162940845"
+                    class="ico-foot-whatsapp">+1(616) 294-0845</a></li>
+            <li><a href="mailto:support@goodyardhair.com" class="ico-foot-email">support@goodyardhair.com</a></li>
+        </ul>
+    </div>
+</body>
+
+</html>

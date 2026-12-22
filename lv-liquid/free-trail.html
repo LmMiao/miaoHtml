@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+
+<body>
+
+    <div class="banner-cardSlide">
+        <div class="banner-box"><a href="">
+                <img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/750_1.jpg?v=1786020336" alt=""
+                    width="750" height="750">
+            </a></div>
+
+        <div class="banner-content">
+            <h2>Why Choose Apex</h2>
+            <div class="swiperBox">
+                <div class="swiper banner-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/Frame_1.jpg?v=1786021291"
+                                alt="" width="382" height="220">
+                            <h3>Ultimate European Hair Naturalness</h3>
+                            <div>Crafted with premium European hair featuring finer strands, softer texture, and a
+                                realistic
+                                appearance that brings you closer than ever to natural hair.</div>
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/Frame_1.jpg?v=1786021291"
+                                alt="" width="382" height="220">
+                            <h3>Premium Craftsmanship</h3>
+                            <div>Every piece is carefully crafted for comfort, durability, and a seamless blend that
+                                feels
+                                as good as it looks.</div>
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/Frame_1.jpg?v=1786021291"
+                                alt="" width="382" height="220">
+                            <h3>Natural Looking Finish</h3>
+                            <div>Designed to deliver a soft, realistic appearance with finer strands and a natural
+                                movement
+                                that enhances your everyday look.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .banner-cardSlide {
+            background-color: #252525;
+        }
+
+        .banner-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .banner-content {
+            padding: 20px 0 36px;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .banner-content h2 {
+            font-size: 20px;
+            text-align: center;
+            color: #fff;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .swiperBox {
+            position: relative;
+            width: 50.933%;
+            margin-left: 35px;
+            margin-top: 20px;
+        }
+
+        .banner-content .banner-swiper {
+            overflow: visible;
+        }
+
+        .banner-swiper .swiper-slide {
+            height: auto;
+        }
+
+        .banner-swiper .swiper-slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .banner-swiper .swiper-slide h3 {
+            margin: 14px 0 8px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .banner-swiper .swiper-slide>div {
+            font-size: 11px;
+            color: #c7c7c7;
+        }
+
+        .swiperBox .swiper-button-prev,
+        .swiperBox .swiper-button-next {
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            background-color: #68699A;
+            border-radius: 100%;
+        }
+
+        .swiperBox .swiper-button-prev::after,
+        .swiperBox .swiper-button-next::after {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .swiperBox .swiper-button-prev {
+            left: -30px;
+        }
+
+        .swiperBox .swiper-button-next {
+            right: -30px;
+        }
+
+        .swiperBox .swiper-pagination-bullet {
+            background: #666;
+            opacity: 1;
+        }
+
+        .swiperBox .swiper-pagination-bullet-active {
+            background: #fff;
+        }
+
+        @media screen and (min-width: 768px) {
+            .banner-cardSlide {
+                background: url(https://cdn.shopify.com/s/files/1/0736/6213/6477/files/Group_1.jpg?v=1786019719) no-repeat top center/100% auto;
+            }
+
+            .banner-box {
+                width: 100%;
+                height: 35.52vw;
+            }
+
+            .banner-box a {
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
+
+            .banner-box img {
+                display: none;
+            }
+
+            .banner-content {
+                display: flex;
+                width: 86.458%;
+                margin-left: auto;
+                margin-right: 0;
+            }
+
+            .banner-content h2 {
+                font-size: 40px;
+                width: 170px;
+                flex-shrink: 0;
+                text-align: left;
+                text-transform: uppercase;
+                padding-top: 35px;
+                position: relative;
+            }
+
+            .banner-content h2::after {
+                content: "";
+                width: 52.941%;
+                height: 1px;
+                background-color: #BBC8E6;
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+
+            .swiperBox {
+                margin: 0 auto;
+                width: calc(100% - 230px - 170px);
+            }
+
+
+            .banner-swiper .swiper-slide h3 {
+                font-size: 28px;
+                margin: 20px 0;
+            }
+
+            .banner-swiper .swiper-slide>div {
+                font-size: 16px;
+            }
+
+            .swiperBox .swiper-button-prev,
+            .swiperBox .swiper-button-next {
+                width: 48px;
+                height: 48px;
+            }
+
+            .swiperBox .swiper-button-prev::after,
+            .swiperBox .swiper-button-next::after {
+                font-size: 20px;
+            }
+
+            .swiperBox .swiper-button-prev {
+                left: -70px;
+            }
+
+            .swiperBox .swiper-button-next {
+                right: -70px;
+            }
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        new Swiper('.banner-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 15,
+            loop: false,
+            navigation: {
+                nextEl: '.swiperBox .swiper-button-next',
+                prevEl: '.swiperBox .swiper-button-prev',
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 3,
+                    spaceBetween: 60,
+                },
+            },
+        });
+    </script>
+
+</body>
+
+</html>

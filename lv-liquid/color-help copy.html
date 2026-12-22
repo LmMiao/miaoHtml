@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+</head>
+
+<body>
+    <div id="app">
+        <div>
+            <h2 class="colorHelpTitle">Commonly Confused Hair Colors</h2>
+            <div class="tabNav-p">
+                <!-- 顶部标签：Photos / Videos -->
+                <ul class="tabNavList">
+                    <li :class="{ 'active-tab-nav': !isVideoMode }" @click="isVideoMode = false">Photos</li>
+                    <li :class="{ 'active-tab-nav': isVideoMode }" @click="isVideoMode = true">Videos</li>
+                </ul>
+                <!-- Play All -->
+                <div class="navDiv" v-if="isVideoMode" @click="playAllVideos" style="cursor: pointer;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16"
+                        style="margin-right: 4px;">
+                        <path d="M0 0h16v16H0z" fill="none" />
+                        <path fill="currentColor"
+                            d="m11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393" />
+                    </svg>
+                    Play All
+                </div>
+            </div>
+            <div class="colorList">
+                <div>
+                    <div class="colorListBox" v-if="activeColorItem">
+                        <!-- 照片区域 -->
+                        <div class="imgBox" v-if="!isVideoMode">
+                            <div v-for="(imgItem, imgIndex) in activeColorItem.imageList" :key="imgItem.title">
+                                <!-- 包裹层：用于相对定位和处理边框 -->
+                                <div style="flex: 1; min-width: 0; position: relative; padding: 4px;">
+                                    <!-- 图片外层：处理选中时的边框（内嵌边框不影响布局） -->
+                                    <div
+                                        :style="imgIndex === 0 ? { border: '1px solid #000', padding: '4px', background: '#fff' } : { padding: '5px' }">
+
+                                        <!-- 选中时的复选框（图片保留复选框） -->
+                                        <div v-if="imgIndex === 0"
+                                            style="position: absolute; top: 8px; right: 10px; width: 11px; height: 11px; background-color: #BBC8E6; display: flex; align-items: center; justify-content: center; z-index: 2;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                                stroke="#000" stroke-width="3" stroke-linecap="round"
+                                                stroke-linejoin="round" style="width: 10px; height: 10px;">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                        </div>
+
+                                        <div class="imgDiv">
+                                            <img :src="imgItem.imgUrl" :alt="imgItem.title">
+                                        </div>
+                                    </div>
+                                    <span class="text">{{ imgItem.title }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 视频区域：只加边框，不加复选框 -->
+                        <div class="vdoBox" v-if="isVideoMode">
+                            <div v-for="(imgItem, imgIndex) in activeColorItem.imageList" :key="imgItem.title">
+                                <div class="vdoDiv">
+                                    <!-- 外层处理选中时的边框 -->
+                                    <div
+                                        :style="imgIndex === 0 ? { border: '1px solid #000', padding: '4px', background: '#fff', height: '100%', boxSizing: 'border-box' } : { padding: '5px', height: '100%', boxSizing: 'border-box' }">
+                                        <video :src="imgItem.videoUrl" :poster="imgItem.imgUrl" controls preload="none"
+                                            ref="videoPlayers"
+                                            style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="colorHelp_button">
+                    <div>
+                        <div>
+                            <!-- 只在图片模式显示 Watch Comparison Video -->
+                            <div v-if="!isVideoMode" @click="isVideoMode = true"
+                                style="cursor: pointer; display: inline-flex; align-items: center;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16"
+                                    style="margin-right: 4px;">
+                                    <path d="M0 0h16v16H0z" fill="none" />
+                                    <g fill="currentColor">
+                                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                        <path
+                                            d="M6.271 5.055a.5.5 0 0 1 .52.038l3.5 2.5a.5.5 0 0 1 0 .814l-3.5 2.5A.5.5 0 0 1 6 10.5v-5a.5.5 0 0 1 .271-.445" />
+                                    </g>
+                                </svg>
+                                Watch Comparison Video →
+                            </div>
+                            <!-- 只在视频模式显示 View Photos -->
+                            <div v-if="isVideoMode" @click="isVideoMode = false" style="cursor: pointer;">
+                                View Photos →
+                            </div>
+                        </div>
+                    </div>
+                    <p class="colorHelp_div">CHOOSE COLOR <span>#1 - JET BLACK</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="colorHelpTabBox">
+            <h2 class="tabTitle">Commonly Confused Hair Colors</h2>
+            <!-- 下方标签：All / Black / Brown -->
+            <ul class="tabNavList">
+                <li :class="{ 'active-tab-nav': currentFilter === 'All' }" @click="currentFilter = 'All'">All</li>
+                <li :class="{ 'active-tab-nav': currentFilter === 'Black' }" @click="currentFilter = 'Black'">Black</li>
+                <li :class="{ 'active-tab-nav': currentFilter === 'Brown' }" @click="currentFilter = 'Brown'">Brown</li>
+            </ul>
+            <div class="tabColorList">
+                <template v-for="(group, gIndex) in colorGroups" :key="gIndex">
+                    <template v-for="(item, iIndex) in group.colorList" :key="item.colorLabel">
+                        <!-- 过滤显示 -->
+                        <div v-if="currentFilter === 'All' || item.colorTag === currentFilter"
+                            @click="setActiveColor(gIndex, iIndex)"
+                            :style="gIndex === activeGroupIndex && iIndex === activeItemIndex ? { border: '1px solid #000', background: '#e8e8ed', position: 'relative' } : { position: 'relative' }">
+
+                            <!-- 选中时的复选框样式 -->
+                            <div v-if="gIndex === activeGroupIndex && iIndex === activeItemIndex"
+                                style="position: absolute; top: 8px; right: 10px; width: 11px; height: 11px; background-color: #BBC8E6;  display: flex; align-items: center; justify-content: center; z-index: 2;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                                    style="width: 10px; height: 10px;">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+
+                            <h3>{{ item.colorLabel }}</h3>
+                            <div class="imgBox">
+                                <div class="imgDiv" v-for="imgItem in item.imageList" :key="imgItem">
+                                    <img :src="imgItem.imgUrl" :alt="imgItem.title">
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </div>
+    </div>
+    <style>
+        * {
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .colorHelpTitle {
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .colorList {
+            background-color: #F5F5F7;
+            padding: 15px 5px;
+            margin-top: 10px;
+        }
+
+        .colorList .imgDiv {
+            /* 移除 padding，因为放到了父级容器处理 */
+            padding: 0;
+        }
+
+        .colorList .text {
+            font-size: 10px;
+            line-height: 10px;
+            display: block;
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        .colorHelpTabBox {
+            margin-top: 15px;
+        }
+
+        .tabTitle {
+            font-size: 12px;
+            margin-bottom: 11px;
+        }
+
+        .tabNavList {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            padding: 0;
+            column-gap: 6px;
+        }
+
+        .tabNav-p {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* 默认 nav 样式 */
+        .tabNavList li,
+        .navDiv {
+            border: solid 1px #000;
+            padding: 3px 10px;
+            font-size: 9px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .navDiv {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 选中状态（黑底白字） */
+        .active-tab-nav {
+            background-color: #000 !important;
+            color: #fff !important;
+        }
+
+        .tabColorList {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            row-gap: 11px;
+            margin-top: 25px;
+        }
+
+        .tabColorList>div {
+            padding: 8px 9px;
+            background-color: #F5F5F7;
+            width: calc(50% - 1px);
+            cursor: pointer;
+        }
+
+        .tabColorList h3 {
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .imgBox,
+        .vdoBox {
+            display: flex;
+            width: 100%;
+        }
+
+        .vdoBox {
+            flex-wrap: wrap;
+        }
+
+        .tabColorList .imgBox {
+            column-gap: 4px;
+        }
+
+        .imgBox .imgDiv,
+        .vdoBox .vdoDiv {
+            flex: 1;
+            min-width: 0;
+            display: block;
+        }
+
+        .vdoBox>div {
+            width: 50%;
+        }
+
+        .vdoBox .vdoDiv {
+            padding: 6px;
+        }
+
+        .imgBox .imgDiv img,
+        .vdoBox .vdoDiv video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .colorHelp_button {
+            font-size: 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: solid 1px #999999;
+        }
+
+        .colorHelp_div {
+            color: #fff;
+            background-color: #0A0A0A;
+            padding: 3px 10px;
+            height: 100%;
+        }
+
+
+        @media screen and (min-width:767px) {
+
+            .colorHelpTitle {
+                font-size: 32px;
+            }
+
+            .tabTitle {
+                font-size: 20px;
+            }
+
+            .colorList .text {
+                font-size: 16px;
+            }
+        }
+    </style>
+    <div>
+        <h2 class="colorHelpTitle">More Ways to Match Your Hair Color in Person</h2>
+        <i style="width: 100%; display: block; background-color: #333; height: 1px;"></i>
+        <div style="margin-bottom: 20px;">
+            <p><img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/choose-the-color-1.png?v=1784713566"
+                    alt="color help" width="560" height="236" style="max-width: 100%; width: 100%; height: auto;"></p>
+            <h3>Get Help From Our Color Specialists</h3>
+            <p>Send us a photo or a hair sample, and our team will help match the closest hair system color for you.</p>
+            <a href="mailto:support@lavividhair.com"
+                style="background-color: #000; color: #fff; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; width: 240px; height: 35px;">EMAIL
+                US</a>
+        </div>
+        <div style="margin-bottom: 20px;">
+            <p><img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/choose-the-color-2.png?v=1784713566"
+                    alt="color help" width="560" height="236" style="max-width: 100%; width: 100%; height: auto;"></p>
+            <h3>Choose from Our Color Charts</h3>
+            <p>Compare shades and find your closest match online.</p>
+            <a href="https://www.lavividhair.com/pages/hair-system-color-guide"
+                style="background-color: #000; color: #fff; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; width: 240px; height: 35px;">VIEW
+                COLOR CHART</a>
+        </div>
+        <div>
+            <p><img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/choose-the-color-3.png?v=1784713566"
+                    alt="color help" width="560" height="236" style="max-width: 100%; width: 100%; height: auto;"></p>
+            <h3>Get a LaVivid Hair Color Ring</h3>
+            <p>See real hair samples before making your decision.</p>
+            <a href="https://www.lavividhair.com/products/hair-system-color-chart-toupee-hair-sample-for-matching-your-hair-color"
+                style="background-color: #000; color: #fff; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; width: 240px; height: 35px;">SHOP
+                NOW</a>
+        </div>
+        <i style="width: 100%; display: block; background-color: #333; height: 1px; margin-top: 30px;"></i>
+        <style>
+            .color-help-faq details {
+                border-bottom: 1px solid #e5e5e5;
+                padding: 12px 0;
+            }
+
+            .color-help-faq details:last-child {
+                border-bottom: none;
+            }
+
+            .color-help-faq summary {
+                list-style: none;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                font-size: 16px;
+                font-weight: 600;
+                line-height: 1.4;
+                color: #333;
+            }
+
+            .color-help-faq summary::-webkit-details-marker {
+                display: none;
+            }
+
+            .color-help-faq summary::after {
+                content: "+";
+                flex-shrink: 0;
+                font-size: 22px;
+                font-weight: 400;
+                line-height: 1;
+                color: #333;
+            }
+
+            .color-help-faq details[open] summary::after {
+                content: "−";
+            }
+
+            .color-help-faq .color-help-faq__body {
+                padding: 10px 0 4px;
+                color: #555;
+                line-height: 1.6;
+            }
+        </style>
+        <h2>Color Selection Tips</h2>
+        <div class="color-help-faq">
+            <details>
+                <summary>1. Consider Your Existing Hair Color</summary>
+                <div class="color-help-faq__body">For a natural blend, choose a shade that matches your surrounding hair
+                    rather than only matching your
+                    desired hair color.</div>
+            </details>
+            <details>
+                <summary>2. Check Color Under Natural Light</summary>
+                <div class="color-help-faq__body">Screen displays and indoor lighting can affect how colors appear.
+                    Compare
+                    colors in natural daylight
+                    whenever possible.</div>
+            </details>
+            <details>
+                <summary>3. Gray Percentage Matters</summary>
+                <div class="color-help-faq__body">If your natural hair includes gray, choosing the right gray percentage
+                    can
+                    make your hair system look
+                    more natural and seamless.</div>
+            </details>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.44/dist/vue.global.prod.js"></script>
+    <script>
+        const json = [
+            {
+                colorList: [
+                    {
+                        colorTag: 'Black',
+                        colorLabel: '#1  |  #1C  |  #1B  |  #2',
+                        imageList: [{
+                            title: '#1 - Jet Black',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/1-Jet-Black_44e69e59-3407-4c44-b18d-52b8de0cf8c5.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/8be2949842794a9dbbd8f5ce51b0dbb5.mp4'
+                        }, {
+                            title: '#1C - Black',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/1C-Black_4a2b92de-d950-46a7-b252-b5df6ee72873.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/0ac377b839274c9085b856fee8be828e.mp4'
+                        }, {
+                            title: '#1B - Off Black',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/1B-Off-Black_18155337-aafe-400a-821e-7e7ff2139235.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/f38a5a2b9ebb4589aef443235c1352e1.mp4'
+                        }, {
+                            title: '#2 - Darkest Brown',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/2-Darkest-Brown_73b13fcd-f5d0-4074-b484-6bcc371add3e.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/a51885a8c8bf4a38ae803b3fc8a7e394.mp4'
+                        }]
+                    },
+                    {
+                        colorTag: 'Black',
+                        colorLabel: '#1B  |  #2  |  #3  |  #4',
+                        imageList: [{
+                            title: '#1B - Off Black',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/1B-Off-Black_18155337-aafe-400a-821e-7e7ff2139235.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/f38a5a2b9ebb4589aef443235c1352e1.mp4'
+                        }, {
+                            title: '#2 - Darkest Brown',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/2-Darkest-Brown_73b13fcd-f5d0-4074-b484-6bcc371add3e.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/a51885a8c8bf4a38ae803b3fc8a7e394.mp4'
+                        }, {
+                            title: '#3 - Dark Brown',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/3-Dark-Brown_5c29c35a-248f-4fbd-b391-6712dadb30cd.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/bed703d9742c44b1be984f039d89f13c.mp4'
+                        }, {
+                            title: '#4 - Medium Brown',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/4-Medium-Brown_88606250-33be-4968-a701-c37b08e5270a.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/d3dfc0ceb9e542e5871d4837f6c7a370.mp4'
+                        }]
+                    },
+                    {
+                        colorTag: 'Brown',
+                        colorLabel: '#3  |  #4  |  #ASH4  |  #5',
+                        imageList: [{
+                            title: '#3 - Dark Brown',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/3-Dark-Brown_5c29c35a-248f-4fbd-b391-6712dadb30cd.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/bed703d9742c44b1be984f039d89f13c.mp4'
+                        }, {
+                            title: '#4 - Medium Brown',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/4-Medium-Brown_88606250-33be-4968-a701-c37b08e5270a.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/d3dfc0ceb9e542e5871d4837f6c7a370.mp4'
+                        }, {
+                            title: '#ASH4',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/ASH4_3b1e05bc-9b88-48b6-ba07-1500863825ca.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/775717535b0448a49c2516db56e84fbe.mp4'
+                        }, {
+                            title: '#5 - Cool Toned Brown',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/5-Cool-Toned-Brown_3c1cdb4e-acbe-45c3-a574-2178ef558ec3.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/224dba07578e49cba64a78a39868df5d.mp4'
+                        }]
+                    },
+                    {
+                        colorTag: 'Brown',
+                        colorLabel: '#5  |  #6  |  #7  |  #ASH7',
+                        imageList: [{
+                            title: '#5 - Cool Toned Brown',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/5-Cool-Toned-Brown_3c1cdb4e-acbe-45c3-a574-2178ef558ec3.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/224dba07578e49cba64a78a39868df5d.mp4'
+                        }, {
+                            title: '#6 - Chestnut Brown',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/6-Chestnut-Brown_89a55732-061e-4210-8e3d-1656f28c6ee2.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/376dee6d9b3243ea84e79695df85f98c.mp4'
+                        }, {
+                            title: '#7 - Lightest Brown',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/7-Lightest-Brown_15f334d4-b189-4430-b402-462c0c6c06c7.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/71dd0bd4dafa445aa7f4f8703c6a52eb.mp4'
+                        }, {
+                            title: '#ASH7',
+                            imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/ASH7_ee29d6ca-5ad2-4746-9494-1a2380b5baf0.jpg?v=1795759402',
+                            videoUrl: 'https://cdn.shopify.com/videos/c/o/v/c9bdab4084d143458e4a07d5cc027a36.mp4'
+                        }]
+                    },
+                ]
+            },
+        ]
+        const { createApp } = Vue
+        createApp({
+            data() {
+                return {
+                    colorGroups: json,
+                    activeGroupIndex: 0,
+                    activeItemIndex: 0,
+                    isVideoMode: false,
+                    currentFilter: 'All'
+                }
+            },
+            computed: {
+                activeColorItem() {
+                    const group = this.colorGroups[this.activeGroupIndex]
+                    if (!group || !group.colorList) return null
+                    return group.colorList[this.activeItemIndex] || null
+                }
+            },
+            methods: {
+                setActiveColor(gIndex, iIndex) {
+                    this.activeGroupIndex = gIndex
+                    this.activeItemIndex = iIndex
+                },
+                playAllVideos() {
+                    if (!this.isVideoMode) {
+                        this.isVideoMode = true;
+                    }
+                    this.$nextTick(() => {
+                        const videos = this.$refs.videoPlayers;
+                        if (!videos) return;
+                        const videoElements = Array.isArray(videos) ? videos : [videos];
+                        videoElements.forEach(video => {
+                            video.currentTime = 0;
+                            const playPromise = video.play();
+                            if (playPromise !== undefined) {
+                                playPromise.catch(error => {
+                                    video.muted = true;
+                                    video.play().catch(e => console.error("静音播放失败:", e));
+                                });
+                            }
+                        });
+                    });
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>
+
+
+
+
+
+<p>Finding the right hair color online can be challenging, but we’re here to help. For the most accurate match, we
+    recommend physical color matching.
+</p>
+<i style="width: 100%; display: block; background-color: #333; height: 1px;"></i>
+<div style="margin-bottom: 20px;">
+    <p><img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/choose-the-color-1.png?v=1784713566"
+            alt="color help" width="560" height="236" style="max-width: 100%; width: 100%; height: auto;"></p>
+    <h3>Get Help From Our Color Specialists</h3>
+    <p>Send us a photo or a hair sample, and our team will help match the closest hair system color for you.</p>
+    <a href="mailto:support@lavividhair.com"
+        style="background-color: #000; color: #fff; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; width: 240px; height: 35px;">EMAIL
+        US</a>
+</div>
+<div style="margin-bottom: 20px;">
+    <p><img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/choose-the-color-2.png?v=1784713566"
+            alt="color help" width="560" height="236" style="max-width: 100%; width: 100%; height: auto;"></p>
+    <h3>Choose from Our Color Charts</h3>
+    <p>Compare shades and find your closest match online.</p>
+    <a href="https://www.lavividhair.com/pages/hair-system-color-guide"
+        style="background-color: #000; color: #fff; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; width: 240px; height: 35px;">VIEW
+        COLOR CHART</a>
+</div>
+<div>
+    <p><img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/choose-the-color-3.png?v=1784713566"
+            alt="color help" width="560" height="236" style="max-width: 100%; width: 100%; height: auto;"></p>
+    <h3>Get a LaVivid Hair Color Ring</h3>
+    <p>See real hair samples before making your decision.</p>
+    <a href="https://www.lavividhair.com/products/hair-system-color-chart-toupee-hair-sample-for-matching-your-hair-color"
+        style="background-color: #000; color: #fff; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; width: 240px; height: 35px;">SHOP
+        NOW</a>
+</div>
+<i style="width: 100%; display: block; background-color: #333; height: 1px; margin-top: 30px;"></i>
+<style>
+    .color-help-faq details {
+        border-bottom: 1px solid #e5e5e5;
+        padding: 12px 0;
+    }
+
+    .color-help-faq details:last-child {
+        border-bottom: none;
+    }
+
+    .color-help-faq summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: #333;
+    }
+
+    .color-help-faq summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .color-help-faq summary::after {
+        content: "+";
+        flex-shrink: 0;
+        font-size: 22px;
+        font-weight: 400;
+        line-height: 1;
+        color: #333;
+    }
+
+    .color-help-faq details[open] summary::after {
+        content: "−";
+    }
+
+    .color-help-faq .color-help-faq__body {
+        padding: 10px 0 4px;
+        color: #555;
+        line-height: 1.6;
+    }
+</style>
+<h2>Color Selection Tips</h2>
+<div class="color-help-faq">
+    <details>
+        <summary>1. Consider Your Existing Hair Color</summary>
+        <div class="color-help-faq__body">For a natural blend, choose a shade that matches your surrounding hair
+            rather than only matching your
+            desired hair color.</div>
+    </details>
+    <details>
+        <summary>2. Check Color Under Natural Light</summary>
+        <div class="color-help-faq__body">Screen displays and indoor lighting can affect how colors appear. Compare
+            colors in natural daylight
+            whenever possible.</div>
+    </details>
+    <details>
+        <summary>3. Gray Percentage Matters</summary>
+        <div class="color-help-faq__body">If your natural hair includes gray, choosing the right gray percentage can
+            make your hair system look
+            more natural and seamless.</div>
+    </details>
+</div>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+</head>
+
+<body>
+
+    <section class="floatingNav-section">
+        <div class="floatingNav" style="width: 1400px; margin: auto;">
+            <a href="">E-Course
+                <svg xmlns="http://www.w3.org/2000/svg" width="42" height="24" viewBox="0 0 42 24" fill="none"
+                    stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 6 21 18 36 6" />
+                </svg>
+            </a>
+            <a href="">Hands on Training
+                <svg xmlns="http://www.w3.org/2000/svg" width="42" height="24" viewBox="0 0 42 24" fill="none"
+                    stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 6 21 18 36 6" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 2000px;
+        }
+
+        a {
+
+            text-decoration: none;
+        }
+
+        .floatingNav-section {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+        }
+
+        .floatingNav {
+            display: grid;
+            justify-content: center;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 100px;
+
+        }
+
+        .floatingNav a {
+            background-color: #CFD9ED;
+            padding: 35px 40px;
+            color: #000000;
+            font-size: 34px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+
+</body>
+
+</html>

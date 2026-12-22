@@ -1,0 +1,2427 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<!-- UIkit CSS -->
+<link rel="stylesheet" href="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/uikit.min.css?v=1762823657">
+
+<!-- UIkit JS -->
+<script src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/uikit.min.js?v=1762823665"></script>
+<script src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/uikit-icons.min.js?v=1762823500"></script>
+<script type="text/javascript"
+    src="https://d23tttlodvxe00.cloudfront.net/modules/blogs/views/js/jquery-1.10.2.js"></script>
+<style>
+    ol,
+    ul {
+        padding-left: 0 !important;
+    }
+
+    li {
+        list-style: none !important;
+    }
+
+    .tag-container {
+        width: auto;
+        max-width: none;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .tag-container .page-header {
+        display: none;
+    }
+
+    .tag-container .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .tag-content {
+        padding: 0 !important;
+        margin-bottom: 0 !important;
+        text-align: left !important;
+    }
+
+    .tag-content ul,
+    .tag-content li {
+        list-style-type: none;
+    }
+
+    #wrapper .banner {
+        margin-bottom: 0 !important;
+    }
+
+    #salon-cooperation {
+        margin-bottom: 20px;
+    }
+
+    #salon-cooperation .banner {
+        position: relative;
+        min-width: 1200px;
+        text-align: center
+    }
+
+    #salon-cooperation .banner .m {
+        display: none;
+    }
+
+    #salon-cooperation .banner img {
+        width: 100%;
+        display: block;
+    }
+
+    #salon-cooperation article.text {
+        background: var(--primary-color);
+        color: #fff;
+        padding: 15px 0;
+    }
+
+    #salon-cooperation article.text h1 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    #salon-cooperation article.text p {
+        margin-bottom: 5px;
+        margin-top: 0;
+        color: white !important;
+    }
+
+    #salon-cooperation .content {
+        margin-top: 20px;
+    }
+
+    #salon-cooperation .content nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    #salon-cooperation .content nav ul li {
+        width: 20%;
+        border: 1px solid #ddd;
+        box-sizing: border-box;
+        min-height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+
+    #salon-cooperation .content nav ul li.active {
+        background: #53b0bf;
+        border-color: #53b0bf;
+        color: #fff;
+    }
+
+    #salon-cooperation .content nav ul li h2 {
+        font-size: 14px
+    }
+
+    #salon-cooperation .content section ul li {
+        transition: all ease-in-out .3s;
+    }
+
+    #salon-cooperation .content section ul li.show {
+        display: block;
+    }
+
+    #salon-cooperation .content section .text {
+        margin: 20px auto;
+    }
+
+    #salon-cooperation .content section .title {
+        text-align: center;
+        font-size: 14px;
+    }
+
+    #salon-cooperation .content section form {
+        width: 300px;
+        margin: 0 auto;
+        color: #999;
+        font-size: 14px;
+    }
+
+    #salon-cooperation .content section form dt {
+        margin-top: 15px;
+    }
+
+    #salon-cooperation .content section input,
+    #salon-cooperation .content section textarea {
+        border: 1px solid #ddd;
+        height: 35px;
+        padding: 8px 20px;
+        width: 300px;
+        box-sizing: border-box;
+    }
+
+    #salon-cooperation .content section textarea {
+        height: 120px;
+    }
+
+    #salon-cooperation .content section .button {
+        height: auto;
+    }
+
+    #salon-cooperation .content section .button input {
+        width: 240px;
+        background: #53b0bf;
+        color: #fff;
+        margin: 20px auto;
+        display: block;
+        position: relative;
+        opacity: 1;
+    }
+
+    #salon-cooperation .content section table {
+        border-spacing: 0;
+        width: 1160px;
+        margin: 0 20px;
+        border-color: #f5f5f5;
+    }
+
+    #salon-cooperation .content section table th,
+    td {
+        text-align: center !important;
+        padding: 10px;
+        border: 1px solid #666;
+        vertical-align: middle
+    }
+
+    #salon-cooperation .content section table img {
+        max-width: 60px;
+        margin: 3px;
+    }
+
+    .text-bg-blue {
+        background: #53b0bf;
+        color: #fff;
+        padding: 10px;
+    }
+
+    .wrapper-top {
+        width: 1200px;
+        min-width: 1200px;
+        margin: 0 auto;
+    }
+
+    #salon-cooperation .uk-list li {
+        display: block;
+        margin-bottom: 25px;
+        overflow: hidden;
+    }
+
+    #salon-cooperation .uk-list li .left {
+        width: 350px;
+        float: left;
+        margin-right: 20px;
+    }
+
+    #salon-cooperation .uk-list li .left img {
+        max-width: 100%
+    }
+
+    #salon-cooperation .uk-list li .right {
+        float: left;
+        width: 830px;
+        padding-top: 50px;
+    }
+
+    #salon-cooperation .uk-list li .right p {
+        line-height: 30px;
+        margin-bottom: 0;
+    }
+
+    #salon-cooperation .uk-list li .right strong {
+        font-weight: bold !important;
+    }
+
+    .salon-filter-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .simplefilter {
+        position: relative;
+        clear: both;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin: 0 !important;
+        padding: 0;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .simplefilter li {
+        display: inline-flex;
+        margin: 0;
+        padding: 0;
+        float: none;
+    }
+
+    .simplefilter li a {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        float: none;
+        margin: 0;
+        cursor: pointer;
+        box-sizing: border-box;
+        background-color: #f5f5f7;
+        border: 1px solid #999999;
+        border-radius: 999px;
+        padding: 4px 20px;
+        color: #515151;
+        font-family: Manrope, Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    .simplefilter li a:hover {
+        color: #68699a;
+        border-color: #68699a;
+        background-color: #eaeef7;
+    }
+
+    .simplefilter li.uk-active a,
+    .simplefilter li.active a {
+        color: #68699a;
+        border-color: #68699a;
+        background-color: #eaeef7;
+        font-weight: 700;
+    }
+
+    .searchBox {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        display: flex;
+        align-items: center;
+        flex: 0 0 292px;
+        width: 292px;
+        height: 44px;
+        box-sizing: border-box;
+        background: #ffffff;
+        border: 1px solid #999999;
+        border-radius: 999px;
+        padding: 0 16px 0 24px;
+        margin: 0;
+    }
+
+    .searchBox .uk-input,
+    .searchBox #searchInput {
+        flex: 1 1 auto;
+        width: auto !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-family: Manrope, Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+        color: #515151;
+    }
+
+    .searchBox #searchInput::placeholder {
+        color: #999999;
+        opacity: 1;
+    }
+
+    #searchButton {
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        color: #111111;
+        cursor: pointer;
+        padding: 0;
+        border: 0;
+    }
+
+    #searchButton img {
+        display: block;
+        width: 24px;
+        height: 24px;
+    }
+
+    .sub-filter {
+        padding-left: 0;
+        margin-top: 0;
+        margin-bottom: 24px;
+    }
+
+    .sub-filter ol {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px 24px;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    .sub-filter ol li {
+        display: inline-block;
+        padding: 0;
+        margin: 0;
+    }
+
+    .sub-filter li a {
+        display: inline-block;
+        padding: 0;
+        margin: 0;
+        color: #000000;
+        background-color: transparent;
+        font-family: Manrope, Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+        text-decoration: none;
+    }
+
+    .sub-filter li a:hover,
+    .sub-filter li.uk-active a {
+        color: #68699a;
+        background-color: transparent;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .js-filter .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .sub-filter li.city {
+        display: none;
+    }
+
+    .uk-list {
+        margin-top: 0;
+    }
+
+    .uk-list li p {
+        margin-top: 0;
+        line-height: 1.5em !important;
+        font-weight: 200;
+    }
+
+    @media screen and (max-width: 768px) {
+        .salon-filter-bar {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .simplefilter {
+            padding-left: 0;
+            padding-top: 0;
+        }
+
+        .searchBox {
+            width: 100%;
+            flex: 1 1 auto;
+        }
+
+        #salon-cooperation .banner .m {
+            display: block;
+        }
+
+        #salon-cooperation .banner .pc {
+            display: none;
+        }
+
+        .wrapper-top {
+            width: 100%;
+            min-width: 100%;
+            padding: 0 15px;
+        }
+
+        #salon-cooperation .banner {
+            background: none;
+            min-width: 100%;
+            height: auto;
+        }
+
+        #salon-cooperation .banner img {
+            display: block;
+            max-width: 100%
+        }
+
+        #salon-cooperation article.text {
+            padding: 15px
+        }
+
+        #salon-cooperation .uk-list li .left,
+        #salon-cooperation .uk-list li .right {
+            width: 100%;
+            float: none;
+            margin: 0
+        }
+
+        #salon-cooperation .uk-list li .left {
+            margin-bottom: 15px;
+        }
+
+        #salon-cooperation .uk-list li {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .sub-filter {
+            padding-left: 0;
+        }
+
+        .sub-filter ol {
+            gap: 10px 16px;
+        }
+    }
+</style>
+
+
+<div id="TagWrap">
+    <div id="salon-cooperation">
+        <!-- <div class="banner">
+            <div class="pc">
+                <img src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/hair/salon-cooperation-banner_chain.jpg" width="1920" height="340" loading="lazy"
+                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/hair/salon-cooperation-banner_chain.jpg">
+            </div>
+            <div class="m">
+                <img src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/hair/salon-chains-banner.jpg" width="500" height="337" loading="lazy"
+                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/hair/salon-chains-banner.jpg">
+            </div>
+        </div> -->
+        <!-- <article class="text">
+            <div class="wrapper-top">
+                <p>
+              A professional cut and style are key to making your hair system look completely natural. That’s why we’ve partnered with trusted salons that specialize in hair system styling, so you can achieve the perfect look with confidence.  Explore our list of partner salons below to find one near you.
+              	</p>
+                <p>
+                   Can’t find a nearby salon yet? Don’t worry, we’re actively expanding our salon network worldwide, and a LaVivid partner salon could be coming to your area soon!
+                </p>
+                <p>
+                   Are you a salon offering professional hair system services? We’d love to feature you on our <b>Partner Salon Page</b>. Reach out to us at<b><a href="mailto:support@lavividhair.com" style="
+    color: var(--white-color);
+">support@lavividhair.com</a></b> to learn more.
+                </p>
+            </div>
+        </article> -->
+
+        <div class="content wrapper-top uk-position-relative">
+            <div id="salon-filter" uk-filter="target: .js-filter">
+                <div class="salon-filter-bar">
+                    <ul class="simplefilter">
+                        <li id="allFilterButton" uk-filter-control="" class="country" onclick="openTab('country0')"><a
+                                href="#">ALL</a></li>
+                        <li uk-filter-control="[data-country='US']" class="country" onclick="openTab('country1')"><a
+                                href="#">US</a></li>
+                        <li uk-filter-control="[data-country='UK']" class="country" onclick="openTab('country2')"><a
+                                href="#">UK</a></li>
+                        <li uk-filter-control="[data-country='Canada']" class="country" onclick="openTab('country3')"><a
+                                href="#">Canada</a></li>
+                        <li uk-filter-control="[data-country='New Zealand']" class="country"
+                            onclick="openTab('country4')">
+                            <a href="#">New Zealand</a>
+                        </li>
+                        <li uk-filter-control="[data-country='Australia']" class="country"
+                            onclick="openTab('country5')"><a href="#">Australia</a></li>
+                        <li uk-filter-control="[data-country='Luxembourg']" class="country"
+                            onclick="openTab('country6')"><a href="#">Luxembourg</a></li>
+                        <li uk-filter-control="[data-country='Germany']" class="country" onclick="openTab('country7')">
+                            <a href="#">Germany</a>
+                        </li>
+                    </ul>
+                    <div class="searchBox">
+                        <input type="text" id="searchInput" placeholder="Search..." class="uk-input" autocomplete="off">
+                        <span id="searchButton" role="button" aria-label="Search">
+                            <img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/icon-search.svg?v=1788943388"
+                                alt="" width="24" height="24">
+                        </span>
+                    </div>
+                </div>
+                <ul class="sub-filter">
+                    <li id="country0" class="city active">
+                    </li>
+                    <li id="country1" class="city">
+                        <ol>
+                            <li uk-filter-control="[data-city='Arizona']"><a href="#">Arizona</a></li>
+                            <li uk-filter-control="[data-city='California']"><a href="#">California</a></li>
+                            <li uk-filter-control="[data-city='Connecticut']"><a href="#">Connecticut</a></li>
+                            <li uk-filter-control="[data-city='Florida']"><a href="#">Florida</a></li>
+                            <li uk-filter-control="[data-city='Illinois']"><a href="#">Illinois</a></li>
+                            <li uk-filter-control="[data-city='Maryland']"><a href="#">Maryland</a></li>
+                            <li uk-filter-control="[data-city='Michigan']"><a href="#">Michigan</a></li>
+                            <li uk-filter-control="[data-city='New Jersey']"><a href="#">New Jersey</a></li>
+                            <li uk-filter-control="[data-city='Nevada']"><a href="#">Nevada</a></li>
+                            <li uk-filter-control="[data-city='Texas']"><a href="#">Texas</a></li>
+                            <li uk-filter-control="[data-city='Utah']"><a href="#">Utah</a></li>
+                            <li uk-filter-control="[data-city='Georgia']"><a href="#">Georgia</a></li>
+                            <li uk-filter-control="[data-city='Kentucky']"><a href="#">Kentucky</a></li>
+                            <li uk-filter-control="[data-city='New York']"><a href="#">New York</a></li>
+                            <li uk-filter-control="[data-city='Oregon']"><a href="#">Oregon</a></li>
+                            <li uk-filter-control="[data-city='South Carolina']"><a href="#">South Carolina</a></li>
+
+                        </ol>
+                    </li>
+                    <li id="country2" class="city">
+                        <ol>
+                            <li uk-filter-control="[data-city='London']"><a href="#">London</a></li>
+                            <li uk-filter-control="[data-city='Darlington']"><a href="#">Darlington</a></li>
+                            <li uk-filter-control="[data-city='Wendover Bucks']"><a href="#">Wendover Bucks</a></li>
+                            <li uk-filter-control="[data-city='Northamptonshire']">
+                                <a href="#">Northamptonshire</a>
+                            </li>
+                            <li uk-filter-control="[data-city='King's Lynn, Norfolk']"><a href="#">King's Lynn,
+                                    Norfolk</a></li>
+                            <li uk-filter-control="[data-city='Wisbech']"><a href="#">Wisbech</a></li>
+                            <li uk-filter-control="[data-city='Cambridge']"><a href="#">Cambridge</a></li>
+                            <li uk-filter-control="[data-city='Witley']"><a href="#">Witley</a></li>
+                            <li uk-filter-control="[data-city='Scotland']"><a href="#">Scotland</a></li>
+                        </ol>
+                    </li>
+                    <li id="country3" class="city">
+                        <ol>
+                            <li uk-filter-control="[data-city='Niagara Falls']"><a href="#">Niagara Falls</a></li>
+                            <li uk-filter-control="[data-city='Toronto']"><a href="#">Toronto</a></li>
+                            <li uk-filter-control="[data-city2='Calgary']"><a href="#">Calgary</a></li>
+                            <li uk-filter-control="[data-city='Edmonton']"><a href="#">Edmonton</a></li>
+                            <li uk-filter-control="[data-city='Vancouver Island']">
+                                <a href="#">Vancouver Island</a>
+                            </li>
+                            <li uk-filter-control="[data-city='Vancouver']"><a href="#">Vancouver</a></li>
+                        </ol>
+                    </li>
+                    <li id="country4" class="city">
+                        <ol>
+                            <li uk-filter-control="[data-city='Wellington']"><a href="#">Wellington</a></li>
+                        </ol>
+                    </li>
+                    <li id="country5" class="city">
+                        <ol>
+                            <li uk-filter-control="[data-city='Merrylands']"><a href="#">Merrylands</a></li>
+                        </ol>
+                    </li>
+                    <li id="country6" class="city">
+                        <ol>
+                            <li uk-filter-control="[data-city='Esch-sur-Alzette']">
+                                <a href="#">Esch-sur-Alzette</a>
+                            </li>
+                        </ol>
+                    </li>
+                    <li id="country7" class="city">
+                        <ol>
+                            <li uk-filter-control="[data-city='Hannover']"><a href="#">Hannover</a></li>
+                        </ol>
+                    </li>
+                </ul>
+                <ul class="uk-list js-filter show outer">
+                    <li data-country="US" data-city="Michigan">
+                        <div class="left">
+                            <img loading="lazy"
+                                src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/image_2c46b171-4b19-4661-92b8-5f5be4e0083b.jpg?v=1789797070"
+                                alt="Owl Barber: Jeff Lang">
+                        </div>
+                        <div class="right uk-padding-remove-top">
+                            <p>
+                                <strong>Salon name : Owl Barber: Jeff Lang</strong>
+                            </p>
+                            <p>
+                                <strong>contact Info: </strong>
+                                <span>
+                                    Call/ Text : 517-505-8842
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Email:</strong>
+                                <span>
+                                    <a rel="nofollow" href="mailto:owlbarberco@gmail.com">
+                                        owlbarberco@gmail.com
+                                    </a>
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Social media:</strong>
+                            </p>
+                            <p>
+                                <strong>Instagram: </strong>
+                                <span>
+                                    @the.owl.barber
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Address: </strong>
+                                <span>
+                                    Revival Barber Collective 1120 Hilton Rd Ferndale MI 48220
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Introduction:</strong>
+                                <span>
+                                    I’m Jeffery Lang, a barber, hair replacement specialist, and educator with over 10
+                                    years of experience in the beauty and grooming industry.
+                                    believe hair replacement is about much more than the hair itself, it’s about
+                                    restoring confidence and helping people feel comfortable in their own identity
+                                    again. Alongside my work behind the chair, I educate barbers and cosmetologists on
+                                    the art and business of hair replacement.
+                                </span>
+                            </p>
+                        </div>
+                    </li>
+                    <li data-country="US" data-city="Illinois">
+                        <div class="left">
+                            <img loading="lazy"
+                                src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/image2_4ed2db85-4adf-494f-971f-69c57985eb9b.jpg?v=1789797070"
+                                alt="Catherine Powell">
+                        </div>
+                        <div class="right uk-padding-remove-top">
+                            <p>
+                                <strong>Salon name : Catherine Powell</strong>
+                            </p>
+
+                            <p>
+                                <strong>Social media:</strong>
+                            </p>
+                            <p>
+                                <strong>Instagram: </strong>
+                                <span>
+                                    hairbycatherine2022
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Facebook: </strong>
+                                <span>
+                                    hairbycatherine2022
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Web: </strong>
+                                <span>
+                                    https://hairbycatherine2022.square.site
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Address: </strong>
+                                <span>
+                                    8212 N University St, Peoria IL 61615
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Introduction:</strong>
+                                <span>
+                                    Hi I'm Catherine, and I understand the emotional impact of hair loss. 
+                                    Everyone has unique hair loss and styling needs. Whether you're dealing with
+                                    thinning hair, pattern baldness, or simply want more volume and length, I'm here to
+                                    help you feel confident again.
+                                    <br>
+                                    <br>
+                                    In my private salon, I create custom hair replacement and extension solutions for
+                                    men and women tailored to your lifestyle, hair color, and desired results. My
+                                    expertise, as a licensed Cosmetologist for 15+yrs and a hair replacement specialist,
+                                    covers everything from subtle volume enhancement to complete hair restoration -
+                                    always with a focus on natural-looking results that move and feel like your own
+                                    hair.  When you leave my salon, you'll have the confidence of new hair and the
+                                    knowledge to maintain your look.
+                                </span>
+                            </p>
+                        </div>
+                    </li>
+                    <li data-country="US" data-city="Florida">
+                        <div class="left">
+                            <img loading="lazy"
+                                src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/image3.jpg?v=1789798822"
+                                alt="Fellow Barber Co.">
+                        </div>
+                        <div class="right uk-padding-remove-top">
+                            <p>
+                                <strong>Salon name : Fellow Barber Co.</strong>
+                            </p>
+                            <p>
+                                <strong>contact Info: </strong>
+                                <span>
+                                    Call/ Text : 941-487-8753
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Email:</strong>
+                                <span>
+                                    <a rel="nofollow" href="mailto:hairsystems@fellowbarberco.com">
+                                        hairsystems@fellowbarberco.com
+                                    </a>
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Social media:</strong>
+                            </p>
+                            <p>
+                                <strong>Instagram: </strong>
+                                <span>
+                                    fellow_barber_co
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Address: </strong>
+                                <span>
+                                    6972 Beneva Rd, Sarasota, FL
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Introduction:</strong>
+                                <span>
+                                    Fellow Barber Co. has over twenty years in the barbering space and began offering
+                                    Hairsystems three years ago. We provide professional haircuts and hair system
+                                    services in Sarasota, FL, focused on building community and delivering exceptional
+                                    service to every client.
+                                </span>
+                            </p>
+                        </div>
+                    </li>
+                    <li data-country="US" data-city="New Jersey">
+                        <div class="left">
+                            <img loading="lazy"
+                                src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/image4.jpg?v=1789798938"
+                                alt="Matte Black Hair Studio">
+                        </div>
+                        <div class="right uk-padding-remove-top">
+                            <p>
+                                <strong>Salon name : Matte Black Hair Studio</strong>
+                            </p>
+                            <p>
+                                <strong>contact Info: </strong>
+                                <span>
+                                    Call/ Text : 732-804-0602
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Email:</strong>
+                                <span>
+                                    <a rel="nofollow" href="mailto:Matteblackhair@gmail.com">
+                                        Matteblackhair@gmail.com
+                                    </a>
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Social media:</strong>
+                            </p>
+                            <p>
+                                <strong>Instagram: </strong>
+                                <span>
+                                    @stylethroughalex
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Address: </strong>
+                                <span>
+                                    1401 ocean Ave, Asbury Park, NJ, 07712 (located inside the Berkeley Oceanfront
+                                    Hotel)
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Introduction:</strong>
+                                <span>
+                                    Alex Figarola is the owner and operator of Matte Black Hair Studio in Asbury Park,
+                                    New Jersey. Licensed for 13 years, he specializes in men’s grooming and non-surgical
+                                    hair replacement, including custom hair systems, installations, blending, and
+                                    maintenance. Matte Black Hair Studio is a completely private, one-on-one studio
+                                    focused on discretion and comfort. Alex takes pride in the relationships he builds
+                                    with his clients, and in providing personalized support throughout each hair
+                                    replacement journey.
+                                </span>
+                            </p>
+                        </div>
+                    </li>
+                    <ul class="uk-list js-filter show outer">
+                        <li data-country="US" data-city="Texas">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/salon.jpg?v=1786931979"
+                                    data-src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/salon.jpg?v=1786931979"
+                                    alt="K.vstyles">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon name : Hair Legacy Studio LLC</strong>
+                                </p>
+                                <p>
+                                    <strong>contact Info: </strong>
+                                    <span>
+                                        Call/ Text : (737)707-5050
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Email:</strong>
+                                    <span>
+                                        <a rel="nofollow" href="mailto:Hair.Legacy@outlook.com">
+                                            Hair.Legacy@outlook.com
+                                        </a>
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Social media:</strong>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        hair.legacy.studio
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Facebook: </strong>
+                                    <span>
+                                        Hair Legacy Studio ATX
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>
+                                        14005 N Highway 183, Suite 1200, Room 111, Austin, TX 78717，Inside Phenix Salon
+                                        Suites
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Introduction:</strong>
+                                    <span>
+                                        Jacqueline Ramirez is the founder and owner of Hair Legacy Studio LLC in Austin,
+                                        TX, bringing 17 years of licensed cosmetology expertise to her craft. Having
+                                        spent years working with a top-tier hair replacement company, Jacqueline took
+                                        her specialized knowledge and entrepreneurial vision to the next level by
+                                        opening her own private studio. <br>
+                                        Passionate about helping clients look and feel their best, Jacqueline
+                                        specializes in modern men's grooming, custom hair replacement systems, and
+                                        Micropoint extensions designed to restore density and fullness for those facing
+                                        the early stages of hair loss. Her studio is designed to offer a completely
+                                        private, relaxing, and high-end experience for anyone seeking personalized hair
+                                        solutions.
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="New Jersey">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/image2.jpg?v=1781062706"
+                                    data-src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/image2.jpg?v=1781062706"
+                                    alt="K.vstyles">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Owner/Operator: Melissa Gaunt</strong>
+                                </p>
+
+                                <p>
+                                    <strong>Location/Address: </strong>
+                                    <span>
+                                        (430Marketplace blvd) Hamilton Nj 08690
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Phone Number: </strong>
+                                    <span>
+                                        (609) 287-2492
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Email:</strong>
+                                    <span>
+                                        <a rel="nofollow" href="mailto:melzsalon@gmail.com">
+                                            melzsalon@gmail.com
+                                        </a>
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Introduction:</strong>
+                                    <span>
+                                        I am Melissa Gaunt, owner and operator of Hair Restoration by Melz. I have had
+                                        the privilege of dedicating 40 years of my life to servicing my loyal clients.
+                                        As a licensed NJ cosmetologist, my specialty is working with clients that have
+                                        thin hair and hair loss; however, I also enjoy working on all of my clients.Our
+                                        mission is to help people find their confidence back. Transforming not just a
+                                        new hairstyle but a whole new outlook with confidence is really the secret sauce
+                                        to real beauty. My team and I look forward to continuing to help every client
+                                        with genuine support and kindness.
+                                    </span>
+                                </p>
+
+                            </div>
+                        </li>
+                        <li data-country="Canada" data-city="Vancouver">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon3_0905.webp"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon3_0905.webp"
+                                    alt="K.vstyles">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Sonu Haircut</strong>
+                                </p>
+                                <p>
+                                    My name is Varinder K Gaba (Sonu Gaba), Founder and CEO of Sonu Haircut Salons.
+                                    Since 1997, my
+                                    journey has been about more than just hair—it’s about building confidence, creating
+                                    opportunities,
+                                    and carrying forward a legacy of style. From one chair at our very first location in
+                                    Delta, we’ve
+                                    grown into 29+ salons across BC, supported by a dedicated team of 250 barbers.
+                                    <br>
+                                    Our slogan is: “Where Style Becomes a Trend.”
+                                    <br>
+                                    Our head office remains at our roots: 9249 120 St, Delta, BC V4C 6R8, where we house
+                                    not only a team
+                                    of 25 professional barbers, but also our barbering school and a specialized salon
+                                    offering hair
+                                    patch and wig services.
+                                </p>
+
+                                <p>
+                                    <strong>Contact:</strong>
+                                    <span>
+                                        604-581-4565
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Web:</strong>
+                                    <span>
+                                        sonuhaircut.com
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Email:</strong>
+                                    <span>
+                                        sonuhaircut@yahoo.com | info@sonuhaircut.com
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Instagram:</strong>
+                                    <span>
+                                        @sonuhaircut
+                                    </span>
+                                </p>
+
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="California">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/1.png?v=1770711389"
+                                    data-src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/1.png?v=1770711389"
+                                    alt="K.vstyles">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Hairline Revival</strong>
+                                </p>
+                                <!-- <p>
+                              My name is Varinder K Gaba (Sonu Gaba), Founder and CEO of Sonu Haircut Salons. Since 1997, my
+                              journey has been about more than just hair—it’s about building confidence, creating opportunities,
+                              and carrying forward a legacy of style. From one chair at our very first location in Delta, we’ve
+                              grown into 29+ salons across BC, supported by a dedicated team of 250 barbers.
+                              <br />
+                              Our slogan is: “Where Style Becomes a Trend.”
+                              <br />
+                              Our head office remains at our roots: 9249 120 St, Delta, BC V4C 6R8, where we house not only a team
+                              of 25 professional barbers, but also our barbering school and a specialized salon offering hair
+                              patch and wig services.
+                          </p> -->
+
+                                <p>
+                                    <strong>Contact:</strong>
+                                    <span>
+                                        310-321-9830
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Web:</strong>
+                                    <span>
+                                        HairlineRevival.com
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Email:</strong>
+                                    <span>
+                                        HairlineRevival@gmail.com
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Instagram &amp; Tiktok:</strong>
+                                    <span>
+                                        @HairlineRevival
+                                    </span>
+                                </p>
+
+                            </div>
+                        </li>
+                        <li data-country="UK" data-city="Witley">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/img-1219-1.jpg"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/img-1219-1.jpg"
+                                    alt="K.vstyles">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Hairstylist: K.vstyles</strong>
+                                </p>
+                                <p>
+                                    K.vstyles hair replacement specialist home salon is a professional hair care service
+                                    offering
+                                    personalised hair replacement solutions in a comfortable home salon setting.
+                                    K.vstyles provides
+                                    various
+                                    services, including hair replacement, styling, catering to individuals experiencing
+                                    hair loss or
+                                    thinning. With a focus on quality, customer satisfaction and a private, relaxed
+                                    environment.
+                                    K.vstyles
+                                    aims to help clients regain confidence by delivering natural looking results
+                                    tailored to clients
+                                    specific needs.
+                                </p>
+                                <p>
+                                    <strong>Phone Number: </strong>
+                                    <span>07393338685</span>
+                                </p>
+                                <p>
+                                    <strong>Email:</strong>
+                                    <span>
+                                        <a rel="nofollow" href="mailto:k.vstyleshairdressing@gmail.com">
+                                            k.vstyleshairdressing@gmail.com
+                                        </a>
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Address:</strong>
+                                    <span>
+                                        Godalming, UK, 45 Willow Mead, Witley
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="New York">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon-img1122.jpg"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon-img0913.png"
+                                    alt="Nycayen Moore">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Hairstylist: Nycayen Moore</strong>
+                                </p>
+                                <p>
+                                    Our mastery in non-surgical hair solutionsoffers unmatched benefits.
+                                    Experiencecustom-tailored hair
+                                    enhancements thatmirror your natural style, boosting yourconfidence and
+                                    satisfaction. Our stylists
+                                    excelin creating seamless additions, ensuringevery look reflects your unique
+                                    essence. Our mission at
+                                    Nycayen Moore is to empowerindividuals by enhancing their natural beautythrough
+                                    personalized hair
+                                    styling services,We believe that when you look your best, youfeel confident and
+                                    empowered to
+                                    conqueranything that comes your way.
+                                </p>
+                                <p>
+                                    <strong>Phone Number: </strong>
+                                    <span>347-556-3860</span>
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>265 W. 37th st, Manhattan, New York 10018</span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="https://www.instagram.com/nycayenmoore/"
+                                            target="_blank">
+                                            https://www.instagram.com/nycayenmoore/
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="New York">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon2_0905.webp"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon2_0905.webp"
+                                    alt="Nycayen Moore">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Hairstylist: Private Hair Restoration Services </strong>
+                                </p>
+                                <p>
+                                    As a hair restoration specialist with more than 15 years of hands-on expertise, I offer a range of services,
+                                    including natural-looking systems, hair toppers, professional hair coloring, highlights,
+                                    and precision haircuts. My lifelong passion has been dedicated to helping clients
+                                    regain their confidence and happiness through hair restoration. 
+                                    My ultimate goal is to transform your vision of yourself into reality.
+                                </p>
+                                <p>
+                                    <strong>Phone Number: </strong>
+                                    <span>716-616-0013 </span>
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>4110 maple rd suite 4. Amherst New York 14221 </span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        @hardt.hue.hair.co
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Oregon">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/oregon.webp"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/oregon.webp"
+                                    alt="Nycayen Moore">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Cabello Studio</strong>
+                                </p>
+                                <p>
+                                    <strong>Hairstylist: Jonathan &amp; Nicole</strong>
+                                </p>
+                                <p>
+                                    A vegan-owned, plant-based, and certified sustainable hair salon dedicated to
+                                    crafting custom hair
+                                    colors and haircuts tailored to your unique style. We also provide expert haircare
+                                    solutions to keep
+                                    your hair healthy and vibrant.
+                                </p>
+                                <p>
+                                    <strong>Phone Number: </strong>
+                                    <span>(503) 747-6237</span>
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>765 NW Joy Ave, Portland, OR 97229</span>
+                                </p>
+                                <p>
+                                    <strong>Website: </strong>
+                                    <span>www.cabellostudio.com</span>
+                                </p>
+                                <p>
+                                    <strong>Email: </strong>
+                                    <span>info@cabellostudio.com</span>
+                                </p>
+                                <p>
+                                    <strong>IG:</strong>
+                                    <span>@cabellostudio</span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Illinois">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/image_8292b3e2-3775-4f29-b67c-5076d053ce2c.jpg?v=1781062706"
+                                    data-src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/image_8292b3e2-3775-4f29-b67c-5076d053ce2c.jpg?v=1781062706"
+                                    alt="Alternative Hair Couture" width="873" height="560">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Hairstylist: Alternative Hair Couture</strong>
+                                </p>
+                                <p>
+                                    Hi, I’m Maria, a certified hair replacement specialist with Lavivid Men’s Systems,
+                                    specializing in non-surgical hair restoration solutions. I work from my private
+                                    boutique salon in Glenview, IL—just minutes from Chicago—where I focus on designing
+                                    highly nuanced, natural-looking systems tailored to each client. I offer detailed
+                                    system mapping and custom orders to ensure precise, seamless results. All
+                                    consultations are held in a private room to provide comfort, discretion, and
+                                    personalized care.
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>1033 Waukegan rd Glenview IL 60025</span>
+                                </p>
+                                <p>
+                                    <strong>Phone Number: </strong>
+                                    <span>(224) 623-4838</span>
+                                </p>
+                                <p>
+                                    <strong>Website:</strong>
+                                    <span>
+                                        <a rel="nofollow" href="https://www.alternativehaircouture.com" target="_blank">
+                                            https://www.alternativehaircouture.com
+                                        </a>
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        <a rel="nofollow"
+                                            href="https://www.instagram.com/alternativehaircouture?igsh=dzJ1bzU4eHI1YXh6&amp;utm_source=qr"
+                                            target="_blank">
+                                            https://www.instagram.com/alternativehaircouture?igsh=dzJ1bzU4eHI1YXh6&amp;utm_source=qr
+                                        </a>
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>FB:</strong>
+                                    <span>
+                                        <a rel="nofollow"
+                                            href="https://www.facebook.com/share/1EKgAB4mDw/?mibextid=wwXIfr"
+                                            target="_blank">
+                                            https://www.facebook.com/share/1EKgAB4mDw/?mibextid=wwXIfr
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Illinois">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/heaven_hair.jpg"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/heaven_hair.jpg"
+                                    alt="Salon:7thHeavenHair" width="603" height="891">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon:7thHeavenHair</strong>
+                                </p>
+                                <p>
+                                    At 7th Heaven Hair, we specialize in premium, non-surgical hair replacement
+                                    solutions for men and
+                                    women,
+                                    offering a natural, seamless look that restores confidence and transforms
+                                    appearances. Located in
+                                    Downtown Barrington, IL, we go beyond the typical salon experience—our approach is
+                                    consultative and
+                                    personalized, ensuring each client receives a custom-tailored solution that fits
+                                    their lifestyle and
+                                    aesthetic goals.
+                                </p>
+                                <p>
+                                    <strong>Services We Offer: </strong>
+                                </p>
+                                <p>*Custom Hair System Installation &amp; Styling</p>
+                                <p>* Personalized Consultations &amp; Maintenance Training</p>
+                                <p>*Full Haircuts &amp; Grooming</p>
+                                <p>* Glue, Tape &amp; Accessories</p>
+                                <p>No surgery. No downtime. Just discreet, expert care. Book a consultation today! </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>113 S Hough St, Downtown Barrington, IL</span>
+                                </p>
+                                <p>
+                                    <strong>Phone Number: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="tel:773-668-5279">
+                                            773-668-5279
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Texas">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/lv-salon-shop0827.jpg"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/lv-salon-shop0827.jpg"
+                                    alt="Hairstylist: Tammy Sue Hailey">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Hairstylist: Tammy Sue Hailey</strong>
+                                </p>
+                                <p>
+                                    We're a small, experienced business with a strong reputation built through
+                                    word-of-mouth and
+                                    referrals
+                                    from Google and Facebook. Although we haven't had a website for years, we're excited
+                                    to embrace the
+                                    growing trend of hair replacements among younger clients. We offer personalized care
+                                    and exceptional
+                                    results, and we're eager to expand our clientele. We look forward to making a
+                                    positive impact on
+                                    your
+                                    hair journey!
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>11628 burning oaks rd okc Oklahoma 73150</span>
+                                </p>
+                                <p>
+                                    <strong>Phone Number: </strong>
+                                    <span>405-802-0439</span>
+                                </p>
+                                <p>
+                                    <strong>Email:</strong>
+                                    <span>
+                                        <a rel="nofollow" href="mailto:hairtechokla@gmail.com">
+                                            hairtechokla@gmail.com
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="Luxembourg" data-city="Esch-sur-Alzette">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20240416.jpg"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20240416.jpg"
+                                    alt="Salon: Maison de Coiffure et de Beauté byTun">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p><strong>Salon: Maison de Coiffure et de Beauté byTun</strong></p>
+                                <p>J’ai toujours voulu être coiffeur. Le cheveux est une matière d’exception avec
+                                    laquelle on peut
+                                    changer
+                                    une personne. Si je n’ai pas de cheveux à travailler, je ne peux pas vivre !</p>
+                                <p>Pour moi c’est le plus beau métier du monde.</p>
+                                <p>Notre récompense c’est la transformation de la matière cheveux. Ce que j’aime c’est
+                                    embellir les
+                                    gens.
+                                </p>
+                                <p>
+                                    <strong>Instagram:</strong>
+                                    <span>https://www.instagram.com/bytun_coiffeur_createur/</span>
+                                </p>
+                                <p>
+                                    <strong>Website:</strong>
+                                    <span>https://www.bytun.com/</span>
+                                </p>
+                                <p>
+                                    <strong>Address:</strong>
+                                    <span>109 Rue de l'Alzette L-4011 Esch-sur-Alzette</span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="Germany" data-city="Hannover">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon1_0905.webp"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon1_0905.webp"
+                                    alt="Salon: Maison de Coiffure et de Beauté byTun">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p><strong>Birgit Kröger</strong></p>
+                                <p>Wir bieten ihnen entsprechend geeignete perücken und perücken an. Wir helfen männern
+                                    und frauen mit
+                                    perücke gern und kümmern uns gern um ihre gesundheit. Lav v versorgt uns mit
+                                    reichlich hochwertigen
+                                    perücken.</p>
+
+                                <p>
+                                    <strong>Die adresse:</strong>
+                                    <span>HaarHaus I Die Perücke I Das Toupet</span>
+                                </p>
+                                <p>Lister Meile 28, 30161 Hannover</p>
+                                <p>Kontakt</p>
+                                <p>
+                                    <strong>Telefon:</strong>
+                                    <span>0511 34 80 809</span>
+                                </p>
+                                <p>
+                                    <strong>Telefax:</strong>
+                                    <span>0511 31 19 83</span>
+                                </p>
+                                <p>
+                                    <strong>E-Mail:</strong>
+                                    <span> <a rel="nofollow" href="mailto:info@ihreperuecke.de">
+                                            info@ihreperuecke.de
+                                        </a></span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Nevada">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20240307.jpg"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20240307.jpg"
+                                    alt="">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>I'm Sammie P from Sam Hair Design LLC. Proudly serving the Las Vegas community for 18
+                                    years and
+                                    specializing in hair replacement for the same amount of time.<br>I help clients with
+                                    hair loss
+                                    rediscover confidence and embrace their unique style by offering expert
+                                    customization,
+                                    natural-looking
+                                    solutions, and on-going support in their hair replacement journey.<br>Stop by and
+                                    see me in my cozy
+                                    private studio.
+                                </p>
+                                <p>
+                                    <strong>Email:</strong>
+                                    <span>Support@samhairdesignlv.com</span>
+                                </p>
+                                <p>
+                                    <strong>Tel:</strong>
+                                    <span>Text 702-605-3349</span>
+                                </p>
+                                <p>
+                                    <strong>Location:</strong>
+                                    <span>Sola 7355 S Buffalo Las Vegas, NV 89113</span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="California">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon0814.jpg"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon0814.jpg"
+                                    alt="Hair system stylist: Angel Davalos" width="590" height="720">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Hair system stylist: Angel Davalos</strong>
+                                </p>
+                                <p>
+                                    <strong>Hair Replacement by Banxstudio</strong>
+                                </p>
+
+                                <p>Angel Davalos – Banxstudio Angel Davalos is a master hair replacement artist and
+                                    educator with a
+                                    passion for helping clients look and feel their best. Specializing in natural,
+                                    undetectable men’s
+                                    hair systems and precision haircutting, Angel combines technical skill with an eye
+                                    for style. He
+                                    leads a dedicated team of experts who ensure every client receives exceptional
+                                    service from
+                                    consultation to final styling. Whether you’re coming in for a complete
+                                    transformation, advanced
+                                    haircut, or ongoing maintenance, you can expect professionalism, artistry, and a
+                                    welcoming
+                                    experience every time.</p>
+                                <p>
+                                    <strong>Contact:</strong>
+                                    <span>323-984-4135</span>
+                                </p>
+                                <p>
+                                    <strong>Address:</strong>
+                                    <span>14210 Whittier blvd Whittier, ca 90605 3239844135</span>
+                                </p>
+                                <p>
+                                    <strong>Website:</strong>
+                                    <span>www.banxstudio.com </span>
+                                </p>
+                                <p>
+                                    <strong>Instagram:</strong>
+                                    <span>https://www.instagram.com/banxstudio/ </span>
+                                </p>
+                            </div>
+                        </li>
+                        <!-- <li data-country="US" data-city="California">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20240415.jpg"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20240415.jpg"
+                                    alt="Hairstylist: Ashly Rojas" width="590" height="720">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon:Los Angeles Hair Replacement</strong>
+                                </p>
+                                <p>My name is Ashly and I specialize in non-surgical hair replacement for Men. At my
+                                    private studio,
+                                    which
+                                    is in Los Angeles, I strive to provide a safe environment nurturing the needs of
+                                    each client.</p>
+                                <p>
+                                    <strong>Contact:</strong>
+                                    <span>Ashly Rojas (323) 493-3830</span>
+                                </p>
+                                <p>
+                                    <strong>Address:</strong>
+                                    <span>5478 Wilshire Blvd, Los Angeles, CA 90036</span>
+                                </p>
+                                <p>
+                                    <strong>Tiktok:</strong>
+                                    <span>@la.hair.replacement </span>
+                                </p>
+                                <p>
+                                    <strong>Website:</strong>
+                                    <span>www.losangeleshairreplacements.com </span>
+                                </p>
+                                <p>
+                                    <strong>Instagram handle:</strong>
+                                    <span>@los_angeles_hair_replacement </span>
+                                </p>
+                            </div>
+                        </li> -->
+                        <li data-country="US" data-city="Texas">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_202402192.jpg"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_202402192.jpg"
+                                    alt="Salon: McGuire's Barbershop" width="500" height="750">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: McGuire's Barbershop</strong>
+                                </p>
+                                <p>
+                                    McGuire's Barber shop is South Austin's only hair replacement specialists. With a
+                                    combined 40 plus
+                                    years
+                                    in the industry our barbers have been trained through multiple hair system training
+                                    courses and
+                                    years of
+                                    experience behind the chair. Our customers find comfort, privacy &amp; integrity in
+                                    our private suites.
+                                    As a
+                                    barbershop, we are committed to only serving male clients so you'll never have to
+                                    worry about your
+                                    haircut after your service. With easy to use online booking you can schedule your
+                                    appointment at
+                                    your
+                                    own convenience.
+                                </p>
+                                <p>
+                                    <strong>Address:</strong>
+                                    <span>1825 Fort View Road #108, Austin Texas 78704</span>
+                                </p>
+                                <p>
+                                    <strong>Contact:</strong>
+                                    <span>512-270-9298</span>
+                                </p>
+                                <p>
+                                    <strong>Web:</strong>
+                                    <span>https://www.mcguiresbarbershop.com</span>
+                                </p>
+                                <p>
+                                    <strong>Instagram:</strong>
+                                    <span>McGuires.Barbershop</span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Maryland">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20211012.jpg?v=2"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20211012.jpg?v=2"
+                                    alt="Salon: Advanced Hair Loss &amp; Scalp Solutions LLC">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Advanced Hair Loss &amp; Scalp Solutions LLC</strong>
+                                </p>
+                                <p>
+                                    Advanced Hair Loss &amp; Scalp Solutions LLC is a hair and scalp studio. It
+                                    caters to men, women, and children who have been impacted by genetic or
+                                    traumatic hair loss. It also treats people who suffer from scalp disorders like
+                                    psoriasis, eczema and those at the beginning stages of hairloss. A4A’s mission
+                                    is to utilize modern technology to help prevent hair loss, reverse scalp
+                                    disorders, and restore their appearance while building a long-lasting
+                                    relationship.
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>Frederick, MD Email: advanced.hairloss@gmail.com</span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="https://www.instagram.com/emilygutierrez.hair/"
+                                            target="_blank">
+                                            https://www.instagram.com/emilygutierrez.hair/
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Maryland">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20240129.jpg"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20240129.jpg"
+                                    alt="Hairstylist: Catherine Thomas" width="515" height="689">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>About Our Studio:</strong>
+                                </p>
+                                <p>
+                                    Our Hair restoration Studio has been in business since 1971. Operating in a private,
+                                    welcoming, judgment-free zone, we offer flexible, customized appointments that meet
+                                    each client's individual needs. We use only the highest quality non-surgical hair
+                                    systems, as well as wigs and extensions. I have been specializing in hair
+                                    replacement for over 15 years and continue to master my skills through training and
+                                    education in all aspects of the hair industry.
+                                </p>
+                                <p>
+                                    <strong>Name: </strong>
+                                    <span>Catherine Thomas (Owner) of Esquire Hair Replacement Center LLC</span>
+                                </p>
+                                <p>
+                                    <strong>Salon Address: </strong>
+                                    <span>83 W Main St. Suite 2, Westminster, MD 21157</span>
+                                </p>
+                                <p>
+                                    <strong>Email: </strong>
+                                    <span>Ehrctr@gmail.com</span>
+                                </p>
+                                <p>
+                                    <strong>Phone Number:</strong>
+                                    <span>410-848-2820</span>
+                                </p>
+                                <p>
+                                    <strong>Website:</strong>
+                                    <span>https://www.esquirehair.com</span>
+                                </p>
+                                <p>
+                                    <strong>Facebook: </strong>
+                                    <span>https://www.facebook.com/ehrctr</span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>EHRCTR</span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="Canada" data-city="Edmonton" data-city2="Calgary">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_roseandonyx.png"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_roseandonyx.png"
+                                    alt="Salon: Rose and Onyx" width="500" height="449">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Rose and Onyx</strong>
+                                </p>
+                                <p>
+                                    The Rose and Onyx now has two locations to help better serve Alberta. Come see us in
+                                    both Calgary
+                                    and
+                                    St. Albert for Alberta's premier hair replacement salon.
+                                </p>
+                                <div class="uk-margin-bottom">
+                                    <p>
+                                        <strong>Location 1: </strong>
+                                        <span>15 Sunpark plaza SE # 603030, Calgary</span>
+                                    </p>
+                                    <p>
+                                        <strong>Contact: </strong>
+                                        <span>Bryan</span>
+                                    </p>
+                                    <p>
+                                        <strong>Phone: </strong>
+                                        <span>587-200-6797</span>
+                                    </p>
+                                </div>
+                                <div>
+                                    <p>
+                                        <strong>Location 2: </strong>
+                                        <span>2 Tache Mews West, St.Albert</span>
+                                    </p>
+                                    <p>
+                                        <strong>Contact: </strong>
+                                        <span>Brent</span>
+                                    </p>
+                                    <p>
+                                        <strong>Phone: </strong>
+                                        <span>780-569-1194</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Kentucky">
+                            <div class="left">
+                                <img src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20231208.jpg"
+                                    alt="Salon: Bungalow Hair Co." width="350" height="336" loading="lazy"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20231208.jpg">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Bungalow Hair Co.</strong>
+                                </p>
+                                <p>
+                                    <strong>Stylist: Kelly Rose</strong>
+                                </p>
+                                <p>
+                                    Bungalow Hair Co. is located in the heart of the historical district in downtown
+                                    Lexington, Kentucky. The salon boasts a bright and airy ambiance with a
+                                    Caribbean flair. Kelly Rose, the owner and stylist, has over 12 years of
+                                    experience in the hair industry and offers a flexible schedule and private space
+                                    for clients. Kelly is detail-oriented and understands the importance of creating
+                                    natural hairlines, color blending, and texture cutting. Her goal is to empower
+                                    men by matching them with the perfect hairstyle that instills confidence. See
+                                    you there!
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>Bungalowhaircolex</span>
+                                </p>
+                                <p>
+                                    <strong>Phone: </strong>
+                                    <span>(859)420-4766</span>
+                                </p>
+                                <p>
+                                    <strong>Location: </strong>
+                                    <span>400 N. Limestone, Lexington, Kentucky 40508</span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Florida">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/08a736ed78372be4935b5094cb7ab763f457866e_salon-cooperation-detail2.jpg?v=2"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/08a736ed78372be4935b5094cb7ab763f457866e_salon-cooperation-detail2.jpg?v=2"
+                                    alt="Hairstylist: Nathan White">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Hairstylist: Nathan White</strong>
+                                </p>
+                                <p>
+                                    My name is Nate and I have been doing hair for over 15 years. I love being able
+                                    to help people look and feel better about themselves. When my clients leave
+                                    happy, it’s the best feeling in the world! My studio is a private, judgment free
+                                    zone where I help people achieve the look they have always wanted.
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>N8 Hair Studio, 838 Northlake blvd, suite 14, North Palm Beach, Florida
+                                        33408 United States</span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="https://www.instagram.com/hairhero_n8/" target="_blank">
+                                            https://www.instagram.com/hairhero_n8/
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="New Jersey">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20210308.jpg?v=2"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20210308.jpg?v=2"
+                                    alt="Salon: Elite Barber Shop" width="1080" height="1080">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Elite Barber Shop</strong>
+                                </p>
+                                <p>
+                                    I have been a barber for over 11 years I always push myself to learn more when I
+                                    learned about Hair Replacement two years ago I dove in and never looked back.
+                                    I’m current with all the styles I can do any hair type or texture. I know how
+                                    sensitive it is to lose your hair and that’s where I come in to help you regain
+                                    your confidence! I will help you look your best!
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>2205 rt 37 East, Toms River, New Jersey 08753</span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="https://www.instagram.com/elitebarbershopnj/"
+                                            target="_blank">
+                                            https://www.instagram.com/elitebarbershopnj/
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="UK" data-city="Wendover Bucks">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20210615.jpg?v=2"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20210615.jpg?v=2"
+                                    alt="Salon: Crosscuts Barbers" width="350" height="335">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Crosscuts Barbers</strong>
+                                </p>
+                                <p>
+                                    I have been in the hair industry for over 30 years specialising in men's
+                                    cuts and non Surgical hair replacement helping men bringing back there
+                                    confidence .
+
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>11a high street Wendover Bucks Hp219BB UK. Phone: 07834636899</span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="https://www.instagram.com/crosscutsbarbers/"
+                                            target="_blank">
+                                            https://www.instagram.com/crosscutsbarbers/
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="New Jersey">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20210624-2.jpg?v=2"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20210624-2.jpg?v=2"
+                                    alt="Salon: Suedehead studio" width="480" height="640">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Suedehead studio</strong>
+                                </p>
+                                <p>
+                                    Stephen Lane is the owner of Suedehead studio, a private space where you can
+                                    feel completely comfortable having your hair done. Stephen is not only a
+                                    certified hair replacement specialist but also knows what it’s like being a
+                                    client as he wears a hair system himself. He specializes in custom color and
+                                    hairlines of hair system and understands the importance of density and blending
+                                    to give your hair system a completely undetectable appearance.
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>1026 broad street, Shrewsbury, NJ 07722, United States</span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="https://www.instagram.com/suedeheadstudioinc/"
+                                            target="_blank">
+                                            https://www.instagram.com/suedeheadstudioinc/
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="California">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20210803.jpg?v=2"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20210803.jpg?v=2"
+                                    alt="Salon：Savant Hair Replacement" width="3360" height="2240">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon：Savant Hair Replacement</strong>
+                                </p>
+                                <p>
+                                    Raul García is both the owner and hair replacement specialist at Prism Hair
+                                    Club. He has used his 15 years of hair industry experience to transform the
+                                    lives of his clients. He prides himself on his knowledge of hair system
+                                    replacement and specializes in the blending of hair systems, creating natural
+                                    hairlines, matching hair density, coloring and highlights. He received his
+                                    cosmetology license from Vidal Sassoon Academy and hair replacement training
+                                    from Hairskeen USA. Prism Hair Club is located in a private studio, where we
+                                    only work with one individual at a time. This is to ensure a private and
+                                    comfortable experience for our clients.
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>Address: 7924 W 3rd St, Los Angeles, CA, 90048</span>
+                                </p>
+                                <p>
+                                    <strong>Phone Number: </strong>
+                                    <span>(310) 947-8530</span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="https://www.instagram.com/prismelites/" target="_blank">
+                                            https://www.instagram.com/prismelites/
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+
+                        <li data-country="US" data-city="Maryland">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon1106.webp"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon1106.webp"
+                                    alt="Salon: Advanced Hair Loss &amp; Scalp Solutions LLC">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Chris Mackey Hair</strong>
+                                </p>
+                                <p>
+                                    For 16 years, Chris Mackey Hair has been helping clients look and feel their best,
+                                    with the last 6 years dedicated to specializing in hair replacement. We combine
+                                    experience, advanced techniques, and a personalized approach to create natural,
+                                    confidence-boosting results. At Chris Mackey Hair, our mission is simple: to restore
+                                    not just hair, but the confidence that comes with it.
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>7630 Dowdell Rd, Ste 302 Spring, Texas 77389</span>
+                                </p>
+                                <p>
+                                    <strong>Website: </strong>
+                                    <span>https://cmh.glossgenius.com</span>
+                                </p>
+                                <p>
+                                    <strong>Email: </strong>
+                                    <span>
+                                        cmh@cmhreplacement.com
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Contact number: </strong>
+                                    <span>
+                                        (713) 364-8057
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Nevada">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/8a4a802273b969627f73fd20be5f744.jpg?v=2"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/8a4a802273b969627f73fd20be5f744.jpg?v=2"
+                                    alt="Salon: The Craft Collective">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: The Craft Collective</strong>
+                                </p>
+                                <p>
+                                    Alisha owner of The Craft Collective and the team provide custom styles for men
+                                    and women looking to restore their hair health and look using non surgical forms
+                                    of hair replacement and
+                                    Extensions.
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>350 W Liberty St Ste A, Reno, Nevada. Hair Replacement &amp; Extensions
+                                        Specialists
+                                        350 W Liberty St Ste A, Reno, Nevada. Hair Replacement &amp; Extensions
+                                        Specialists
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="https://www.instagram.com/thecraftcollective_reno/"
+                                            target="_blank">
+                                            https://www.instagram.com/thecraftcollective_reno/
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="New Zealand" data-city="Wellington">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/_arthurandrew__250_n.jpg?v=2"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/_arthurandrew__250_n.jpg?v=2"
+                                    alt="Hairstylist: Andy Alsop" width="800" height="1000">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Hairstylist: Andy Alsop</strong>
+                                </p>
+                                <p>
+                                    I provide non-surgical, luxury hair replacement service, that is tailor made for
+                                    you. specialising in bespoke colour and advanced education for system providers.
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>Wellington, New Zealand</span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="https://www.instagram.com/_arthurandrew_/"
+                                            target="_blank">
+                                            https://www.instagram.com/_arthurandrew_/
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="California">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20220726.jpg?v=2"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_20220726.jpg?v=2"
+                                    alt="Salon: Barbershop by Banxstudio" width="750" height="1002">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Barbershop by Banxstudio</strong>
+                                </p>
+                                <p>
+                                    Description: Angel is the owner of Barbershop by Banxstudio. A barber of 12 yrs
+                                    who takes pride in his work, a professional perfectionist. He believes every
+                                    client has different needs which brought him to hair systems and Scalp
+                                    micropigmentation 2 years ago where he learned to create natural and
+                                    undetectable hair systems that not even barbers can identify. He also provides
+                                    skin and scalp care for his clientele. Angel loves a client transformation and
+                                    helping people regain their confidence.
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>14216 Whittier BlvdWhittier, CA 90605</span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="https://www.instagram.com/banxstudio/" target="_blank">
+                                            https://www.instagram.com/banxstudio/
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Arizona">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_202200815.jpg?v=3"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_202200815.jpg?v=3"
+                                    alt="Salon: Arizona Hair Replacement, LLC">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Arizona Hair Replacement, LLC</strong>
+                                </p>
+                                <p>
+                                    I provide all non-surgical hair replacement services for men and women, such as
+                                    Attachments-bonding, Cutting and Styling, Order help, Base
+                                    customization-templates, Hair coloring and System color refresh. Please call or
+                                    email for a free consultation. By Appointment Only.
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>5334 W Northern Ave, Ste 312, Glendale AZ 85301</span>
+                                </p>
+                                <p>
+                                    <strong>Phone number: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="tel:602-900-1057">
+                                            602-900-1057
+                                        </a>
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Email:</strong>
+                                    <span>
+                                        <a rel="nofollow" href="mailto:arizonahair@outlook.com">
+                                            arizonahair@outlook.com
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Utah">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/Joshua-Lucero.webp?v=2"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/Joshua-Lucero.webp?v=2"
+                                    alt="Salon：Lucero Hair and Wellness" width="944" height="1181">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon：Lucero Hair and Wellness</strong>
+                                </p>
+                                <p>
+                                    Lucero Hair and Wellness is an inclusive hair studio space where everyone can feel
+                                    comfortable and relaxed.
+                                    <br>
+                                    Offering gender free services based upon time of service and establishing themselves
+                                    as a master in their
+                                    craft, they truly have been changing the industry in Utah and nationwide. The owner,
+                                    Joshua Lucero, has 12
+                                    years of experience in the beauty industry and has learned the ins and outs of how
+                                    to manage client needs
+                                    and how to truly listen to his guests' desires. He has trained every person on his
+                                    team who does
+                                    replacements
+                                    himself. Hair Replacement has surged and they are grateful to be the main source in
+                                    Utah for this growing
+                                    demand. If you’re looking for a great service, some company, any advice or need to
+                                    feel safe, you're always
+                                    welcome at Lucero Hair and Wellness. Consultations are required. Education to learn
+                                    more about hair
+                                    systems for licensed professionals is hosted every October.
+                                </p>
+                                <p>
+                                    <strong>Phone number: </strong>
+                                    <span>
+                                        <a rel="nofollow" href="tel:801-875-1251">
+                                            (801) 875-1251
+                                        </a>
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Email: </strong>
+                                    <span>
+                                        <a href="mailto:Joshua.Lucero91@gmail.com">
+                                            Joshua.Lucero91@gmail.com
+                                        </a>
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>1095 S State Street, Salt Lake City, UT 84111</span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="Nevada">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_202200826.jpg?v=2"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon_202200826.jpg?v=2"
+                                    alt="Liquid Salon, Exclusive Beauty" width="720" height="1079">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Liquid Salon, Exclusive Beauty</strong>
+                                </p>
+                                <p>
+                                    My name is Samara and I have been hairdressing for 13 years in fabulous Las
+                                    Vegas! I aim to empower men by matching them with the hair that instills
+                                    confidence. I have two Salons available to suit your preference- A studio that
+                                    is relaxing and private, and a larger salon that is trendy and hip.
+                                </p>
+                                <p>
+                                    <strong>Email: </strong>
+                                    <span>
+                                        <a href="mailto:HairArtBySam@gmail.com" target="_blank">
+                                            HairArtBySam@gmail.com
+                                        </a>
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>TEL: </strong>
+                                    <span>
+                                        <a href="tel:702-743-7011" target="_blank">
+                                            (702)743-7011
+                                        </a>
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    <span>
+                                        <a href="https://www.instagram.com/hairartbysam/" target="_blank">
+                                            https://www.instagram.com/hairartbysam/
+                                        </a>
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    <span>Liquid Salon - 10890 South Eastern Ave, #102. Henderson Nevada,
+                                        89052<br>Exclusive Beauty - 66 N Pecos Rd, Henderson, NV 89074</span>
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="UK" data-city="Scotland">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/scotland_1.webp"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/scotland_1.webp"
+                                    alt="Salon: Innovate Hair Salon">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>Salon: Innovate Hair Salon</strong>
+                                </p>
+                                <p>
+                                    <strong>Styists: </strong>
+                                    Katie and Kerry
+                                </p>
+                                <p>We are proud to offer professional hair replacement services tailored to your
+                                    individual needs. Whether
+                                    you're experiencing hair thinning, hair loss, or simply looking for a confidence
+                                    boost, our expert team
+                                    provides bespoke solutions to help you achieve a natural look. Using high-quality
+                                    systems and advanced
+                                    techniques, we ensure a comfortable, discreet, and seamless result. Book a
+                                    consultation with us to explore
+                                    the best options for you and take the first step toward restoring your confidence.
+                                </p>
+                                <p>
+                                    <strong>Address: </strong>
+                                    Unit 4, Turnstone Road, Dunfermline, Fife, Scotland, KY11 8JZ
+                                </p>
+                                <p>
+                                    <strong>Website: </strong>
+                                    innovatehairsalon.co.uk
+                                </p>
+                                <p>
+                                    <strong>Instagram: </strong>
+                                    innovatehairsalon
+                                </p>
+                                <p>
+                                    <strong>Facebook: </strong>
+                                    Innovate Hair Salon
+                                </p>
+                            </div>
+                        </li>
+                        <li data-country="US" data-city="South Carolina">
+                            <div class="left">
+                                <img loading="lazy"
+                                    src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon0925_1.webp?v=4"
+                                    data-src="https://d23tttlodvxe00.cloudfront.net/img/cms/tag/salonshop/salon0925_1.webp?v=4"
+                                    alt="" width="500" height="485">
+                            </div>
+                            <div class="right uk-padding-remove-top">
+                                <p>
+                                    <strong>✨ About Me ✨</strong>
+                                </p>
+                                <p>I have been a professional hairstylist for over 10 years, but my love for hair
+                                    started when I was a young girl. I’ve always enjoyed making people look and feel
+                                    their best. For the past 5+ years, I’ve specialized in men’s and women’s hair
+                                    replacement. My journey into this field began after experiencing severe postpartum
+                                    hair loss myself. Losing my hairline and dealing with thinning hair showed me
+                                    firsthand how deeply hair impacts confidence and self-esteem. That experience
+                                    inspired me to dedicate myself to helping others restore not only their hair but
+                                    also their sense of self.</p>
+                                <p>
+                                    My passion is giving every client who sits in my chair the confidence to love their
+                                    reflection again. Whether it’s through styling, healthy hair care, or hair
+                                    replacement, my goal is to make sure you leave feeling renewed, confident, and
+                                    beautiful.
+                                </p>
+                                <p>
+                                    <strong>Contact: </strong>
+                                    <span>
+                                        <a href="mailto:Laurenshairparadise@yahoo.com" target="_blank">
+                                            Laurenshairparadise@yahoo.com
+                                        </a>
+                                    </span>
+                                </p>
+                                <p>
+                                    <strong>Phone: </strong>
+                                    <span><a href="tel:8646105528" target="_blank">(864) 610-5528</a></span>
+                                </p>
+                                <p>
+                                    <strong>webSite: </strong>
+                                    <span>https://www.styleseat.com/m/v/laurenbaxter</span>
+                                </p>
+                            </div>
+                        </li>
+                    </ul>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script>
+    function openTab(tabName) {
+        $('#searchInput').val('');
+        var i, tabContent, tablinks;
+        tabContent = document.getElementsByClassName("city");
+        for (i = 0; i < tabContent.length; i++) {
+            tabContent[i].style.display = "none";
+        }
+        tablinks = document.getElementsByClassName("country");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).style.display = "block";
+        event.currentTarget.classList.add("active");
+    }
+
+    $(document).ready(function () {
+
+        // function updateCityCounts() {
+        //     $('.sub-filter ol li[uk-filter-control]').each(function () {
+        //         var $li = $(this);
+        //         var control = $li.attr('uk-filter-control') || '';
+        //         var match = control.match(/\[data-(city2?)=(['"])(.*?)\2\]/);
+        //         if (!match) return;
+
+        //         var attr = match[1];
+        //         var value = match[3];
+        //         var count = $('.js-filter > li').filter(function () {
+        //             return String($(this).attr('data-' + attr) || '') === value;
+        //         }).length;
+
+        //         var $link = $li.children('a');
+        //         var label = $link.text().replace(/\s*\(\d+\)\s*$/, '').replace(/\s+/g, ' ').trim();
+        //         $link.text(label + '(' + count + ')');
+        //     });
+        // }
+
+        // updateCityCounts();
+
+        $('#searchInput').on('keyup', function (event) {
+            if (event.keyCode === 13) { // 检查是否按下回车键
+                searchItems();
+            }
+        });
+        $("#searchButton").on('click', function () {
+            searchItems();
+        })
+        function searchItems() {
+            debugger
+            const filter = UIkit.filter('#salon-filter'); // 确保 UIkit filter 正确实例化
+            const input = $('#searchInput').val().toLowerCase().trim(); // 获取用户输入并去掉多余空格
+            console.log('input', input);
+            // 遍历所有列表项，检查是否匹配输入内容
+            $('.uk-list li').each(function () {
+                const hairstyallText = $(this).find('.right p').text().toLowerCase();
+                const hairstylistText = $(this).find('.right p strong').text().toLowerCase();
+                const addressText = $(this).find('.right span').text().toLowerCase();
+                const country = $(this).data('country') ? $(this).data('country').toString().toLowerCase() : '';
+                const city = $(this).data('city') ? $(this).data('city').toString().toLowerCase() : '';
+                console.log('country', country);
+                console.log('country', country.includes(input));
+
+                // 检查是否匹配用户输入
+                const matches =
+                    hairstyallText.includes(input) ||
+                    hairstylistText.includes(input) ||
+                    addressText.includes(input) ||
+                    country.includes(input) ||
+                    city.includes(input);
+
+                // 显示或隐藏匹配项
+                $(this).toggle(matches);
+            });
+            resetFilterButton();
+        }
+
+        // 去抖函数实现
+        function debounce(func, wait) {
+            let timeout;
+            return function (...args) {
+                const context = this;
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(context, args), wait);
+            };
+        }
+        function resetFilterButton() {
+            $('.country').removeClass('active'); // 移除所有按钮的高亮状态
+            $('.country').removeClass('uk-active');
+            $('.sub-filter>li').hide();
+            $('#allFilterButton').addClass('active'); // 给 "All" 按钮添加高亮状态
+        }
+    });
+</script>

@@ -1,0 +1,107 @@
+<style>
+  .border-bottom {
+    border-bottom: 1px solid #e0e0e0;
+    padding: 10px 0;
+  }
+</style>
+{% if product.metafields.custom['base-design'] != blank %}
+  <div class="border-bottom">Base Design: {{ product.metafields.custom['base-design'] }}</div>
+{% endif %}
+
+{% if product.metafields.custom['base-size'] != blank %}
+  <div class="border-bottom">Base Size: {{ product.metafields.custom['base-size'] }}</div>
+{% endif %}
+
+{% if product.metafields.custom['base-thickness'] != blank %}
+  <div class="border-bottom">Base Thickness: {{ product.metafields.custom['base-thickness'] }}</div>
+{% endif %}
+
+{% if product.metafields.custom.hair_length != blank %}
+  <div class="border-bottom">Hair Length: {{ product.metafields.custom.hair_length }}</div>
+{% endif %}
+
+{% if product.metafields.custom.hair_density != blank %}
+  <div class="border-bottom">Hair Density: {{ product.metafields.custom.hair_density }}</div>
+{% endif %}
+
+{% if product.metafields.custom['hair-type'] != blank %}
+  <div class="border-bottom">Hair Type: {{ product.metafields.custom['hair-type'] }}</div>
+{% endif %}
+
+{% if product.metafields.custom['curl-wave'] != blank %}
+  <div class="border-bottom">Curl & Wave: {{ product.metafields.custom['curl-wave'] }}</div>
+{% endif %}
+
+{% if product.metafields.custom['hair-style'] != blank %}
+  <div class="border-bottom">Hair Style: {{ product.metafields.custom['hair-style'] }}</div>
+{% endif %}
+
+{% if product.metafields.custom['bleached-knots'] != blank %}
+  <div class="border-bottom">Bleached Knots: {{ product.metafields.custom['bleached-knots'] }}</div>
+{% endif %}
+
+{% if product.metafields.custom.knotting != blank %}
+  <div class="border-bottom">Knotting: {{ product.metafields.custom.knotting }}</div>
+{% endif %}
+
+{% if product.metafields.custom['yearly-plan'] != blank %}
+  <div class="border-bottom">Yearly Plan: {{ product.metafields.custom['yearly-plan'] }}</div>
+{% endif %}
+
+{% if product.metafields.custom.advantages != blank %}
+  <div class="border-bottom">Advantages: {{ product.metafields.custom.advantages }}</div>
+{% endif %}
+
+{% if product.metafields.custom.drawbacks != blank %}
+  <div class="border-bottom">Drawbacks: {{ product.metafields.custom.drawbacks }}</div>
+{% endif %}
+
+{% if product.metafields.custom['hold-time'] != blank %}
+  <div class="border-bottom">Hold Time: {{ product.metafields.custom['hold-time'] }}</div>
+{% endif %}
+
+{% if product.metafields.custom.hold != blank %}
+  <div class="border-bottom">Hold: {{ product.metafields.custom.hold }}</div>
+{% endif %}
+
+{% if product.metafields.custom['tape size'] != blank %}
+  <div class="border-bottom">Tape Size: {{ product.metafields.custom['tape size'] }}</div>
+{% endif %}
+
+{% if product.metafields.custom['tape length'] != blank %}
+  <div class="border-bottom">Tape Length: {{ product.metafields.custom['tape length'] }}</div>
+{% endif %}
+
+{% if product.metafields.custom['tape width'] != blank %}
+  <div class="border-bottom">Tape Width: {{ product.metafields.custom['tape width'] }}</div>
+{% endif %}
+
+{% if product.metafields.custom.pieces != blank %}
+  <div class="border-bottom">Pieces: {{ product.metafields.custom.pieces }}</div>
+{% endif %}
+
+{% if product.metafields.custom.systems != blank %}
+  <div class="border-bottom">Compatible Systems: {{ product.metafields.custom.systems }}</div>
+{% endif %}
+
+{% if product.metafields.custom.gentleness != blank %}
+  <div class="border-bottom">Gentleness: {{ product.metafields.custom.gentleness }}</div>
+{% endif %}
+
+{% if product.metafields.custom.waterproof != blank %}
+  <div class="border-bottom">Waterproof: {{ product.metafields.custom.waterproof }}</div>
+{% endif %}
+
+{% if product.metafields.custom.flammable != blank %}
+  <div class="border-bottom">Flammable: {{ product.metafields.custom.flammable }}</div>
+{% endif %}
+
+{% if product.metafields.custom.base != blank %}
+  <div class="border-bottom">Base: {{ product.metafields.custom.base }}</div>
+{% endif %}
+
+{% if product.metafields.custom.short_description != blank %}
+  <div class="border-bottom">
+    {{ product.metafields.custom.short_description }}
+  </div>
+{% endif %}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+</head>
+
+<body>
+    <!-- imageWithChecklist -->
+    <div class="featureItem" style="width: 1440px; margin: 0 auto; max-width: 100%;">
+        <h2 class="title">Our Showroom Service</h2>
+        <div class="feature-item">
+            <div>
+                <img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/showroom_03.jpg?v=1780898257"
+                    alt="Showroom Image 1" width="112" height="106">
+                <h3 class="subtitle">Experience Our Showroom</h3>
+                <p class="description">Visit our showroom to see our products in person and get expert advice from our
+                    staff.</p>
+            </div>
+            <div>
+                <img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/showroom_05.jpg?v=1780898265"
+                    alt="Showroom Image 1">
+                <h3 class="subtitle">Experience Our Showroom</h3>
+                <p class="description">Visit our showroom to see our products in person and get expert advice from our
+                    staff.</p>
+            </div>
+        </div>
+    </div>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .featureItem {
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .featureItem .title {
+            font-size: 40px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 150px;
+        }
+
+        .feature-item div {
+            flex: 1;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 28px;
+            margin-top: 10px;
+        }
+
+        .description {
+            font-size: 24px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .featureItem .title {
+                font-size: 20px;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+
+            .feature-item {
+                display: flex;
+                gap: 50px;
+            }
+
+            .feature-item img {
+                width: 70px;
+                height: auto;
+            }
+
+            .subtitle {
+                font-size: 16px;
+                margin-top: 10px;
+                margin-bottom: 0;
+            }
+
+            .description {
+                font-size: 14px;
+                margin-top: 10px;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+
+    <div class="map-section">
+        <div class="map-container">
+            <div class="map-info" style="display: flex; align-items: center; justify-content: end;">
+                <div class="map-address">
+                    <h2 class="title">Our Showroom Service</h2>
+                    <p class="address">30 Waterworks Way, Irvine, CA 92618</p>
+                </div>
+            </div>
+            <div>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3320.667329230801!2d-117.76825462367708!3d33.66578077330502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dcdd695b3b8f1f%3A0x679605470eb898b0!2s30%20Waterworks%20Way%2C%20Irvine%2C%20CA%2092618!5e0!3m2!1szh-CN!2sus!4v1780977266428!5m2!1szh-CN!2sus"
+                    width="960" height="270" style="border:0;max-width: 100%;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+    <style>
+        .map-section {
+            background-color: #f9fafb;
+            padding: 45px 0;
+        }
+
+        .map-container {
+            display: flex;
+        }
+
+        .map-container>div {
+            width: 50%;
+        }
+
+        .map-address {
+            width: 72.9%;
+            text-align: center;
+        }
+
+        .map-address .title {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .map-address .address {
+            font-size: 28px;
+        }
+
+        @media (max-width: 768px) {
+            .map-section {
+                padding: 20px 15px;
+            }
+
+            .map-container {
+                flex-direction: column;
+            }
+
+            .map-container>div {
+                width: 100%;
+            }
+
+            .map-address {
+                width: 100%;
+            }
+
+            .map-address .title {
+                font-size: 20px;
+                margin-bottom: 5px;
+            }
+
+            .map-address .address {
+                font-size: 14px;
+            }
+        }
+    </style>
+</body>
+
+</html>

@@ -1,0 +1,917 @@
+<div id="color-help-app">
+    <!-- 核心交互区块 -->
+    <div>
+        <h2 class="colorHelpTitle">Commonly Confused Hair Colors</h2>
+        <div class="tabNav-p">
+            <!-- 顶部标签：Photos / Videos -->
+            <div class="tabNavList">
+                <div class="tab-nav-item active-tab-nav" data-mode="photo">Photos</div>
+                <div class="tab-nav-item" data-mode="video">Videos</div>
+            </div>
+            <!-- Play All 按钮（默认隐藏） -->
+            <div class="navDiv" id="play-all-btn" style="cursor: pointer; display: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewbox="0 0 16 16"
+                    style="margin-right: 4px;">
+                    <path d="M0 0h16v16H0z" fill="none"></path>
+                    <path fill="currentColor"
+                        d="m11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393">
+                    </path>
+                </svg>
+                Play All
+            </div>
+        </div>
+
+        <!-- 主显示区域 -->
+        <div class="colorList">
+            <div>
+                <div class="colorListBox" id="main-display-box">
+                    <!-- JS 动态渲染内容 -->
+                </div>
+            </div>
+
+            <div class="colorHelp_button">
+                <div>
+                    <div>
+                        <!-- 模式切换按钮 -->
+                        <div id="watch-video-btn" style="cursor: pointer; display: inline-flex; align-items: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewbox="0 0 16 16"
+                                style="margin-right: 4px;">
+                                <path d="M0 0h16v16H0z" fill="none"></path>
+                                <g fill="currentColor">
+                                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16">
+                                    </path>
+                                    <path
+                                        d="M6.271 5.055a.5.5 0 0 1 .52.038l3.5 2.5a.5.5 0 0 1 0 .814l-3.5 2.5A.5.5 0 0 1 6 10.5v-5a.5.5 0 0 1 .271-.445">
+                                    </path>
+                                </g>
+                            </svg>
+                            Watch Comparison Video →
+                        </div>
+                        <div id="view-photos-btn" style="cursor: pointer; display: none;">
+                            View Photos →
+                        </div>
+                    </div>
+                </div>
+                <!-- 给这个 p 标签加个 id 用于动态控制 -->
+                <p class="colorHelp_div" id="selected-color-display" style="display: none;">CHOOSE COLOR <span
+                        id="selected-color-text"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 下方列表 -->
+    <div class="colorHelpTabBox">
+        <h2 class="tabTitle">Commonly Confused Hair Colors</h2>
+        <div class="tabNavList" id="filter-tabs">
+            <div class="filter-tab active-tab-nav" data-filter="All">All</div>
+            <div class="filter-tab" data-filter="Black">Black</div>
+            <div class="filter-tab" data-filter="Brown">Brown</div>
+        </div>
+        <div class="tabColorList" id="color-cards-container">
+            <!-- JS 动态渲染内容 -->
+        </div>
+    </div>
+
+    <!-- ================= 静态内容部分 ================= -->
+    <div style="margin-top: 40px;">
+        <h2 class="colorHelpTitle">More Ways to Match Your Hair Color in Person</h2>
+        <i style="width: 100%; display: block; background-color: #333; height: 1px;"></i>
+
+        <div style="margin-bottom: 20px;">
+            <p><img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/choose-the-color-1.png?v=1784713566"
+                    alt="color help" width="560" height="236" style="max-width: 100%; width: 100%; height: auto;"></p>
+            <h3>Get Help From Our Color Specialists</h3>
+            <p>Send us a photo or a hair sample, and our team will help match the closest hair system color for you.</p>
+            <a href="mailto:support@lavividhair.com"
+                style="background-color: #000; color: #fff; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; width: 240px; height: 35px; margin-top: 10px;">EMAIL
+                US</a>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <p><img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/choose-the-color-2.png?v=1784713566"
+                    alt="color help" width="560" height="236" style="max-width: 100%; width: 100%; height: auto;"></p>
+            <h3>Choose from Our Color Charts</h3>
+            <p>Compare shades and find your closest match online.</p>
+            <a href="https://www.lavividhair.com/pages/hair-system-color-guide" target="_blank"
+                style="background-color: #000; color: #fff; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; width: 240px; height: 35px; margin-top: 10px;">VIEW
+                COLOR CHART</a>
+        </div>
+
+        <div>
+            <p><img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/choose-the-color-3.png?v=1784713566"
+                    alt="color help" width="560" height="236" style="max-width: 100%; width: 100%; height: auto;"></p>
+            <h3>Get a LaVivid Hair Color Ring</h3>
+            <p>See real hair samples before making your decision.</p>
+            <a href="https://www.lavividhair.com/products/hair-system-color-chart-toupee-hair-sample-for-matching-your-hair-color"
+                target="_blank"
+                style="background-color: #000; color: #fff; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; width: 240px; height: 35px; margin-top: 10px;">SHOP
+                NOW</a>
+        </div>
+
+        <i style="width: 100%; display: block; background-color: #333; height: 1px; margin-top: 30px;"></i>
+
+        <style>
+            .color-help-faq details {
+                border-bottom: 1px solid #e5e5e5;
+                padding: 12px 0;
+            }
+
+            .color-help-faq details:last-child {
+                border-bottom: none;
+            }
+
+            .color-help-faq summary {
+                list-style: none;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                font-size: 16px;
+                font-weight: 600;
+                line-height: 1.4;
+                color: #333;
+            }
+
+            .color-help-faq summary::-webkit-details-marker {
+                display: none;
+            }
+
+            .color-help-faq summary::after {
+                content: "+";
+                flex-shrink: 0;
+                font-size: 22px;
+                font-weight: 400;
+                line-height: 1;
+                color: #333;
+            }
+
+            .color-help-faq details[open] summary::after {
+                content: "−";
+            }
+
+            .color-help-faq .color-help-faq__body {
+                padding: 10px 0 4px;
+                color: #555;
+                line-height: 1.6;
+            }
+        </style>
+
+        <h2 style="margin-top: 20px; margin-bottom: 10px;">Color Selection Tips</h2>
+        <div class="color-help-faq">
+            <details>
+                <summary>1. Consider Your Existing Hair Color</summary>
+                <div class="color-help-faq__body">For a natural blend, choose a shade that matches your surrounding hair
+                    rather than only matching your desired hair color.</div>
+            </details>
+            <details>
+                <summary>2. Check Color Under Natural Light</summary>
+                <div class="color-help-faq__body">Screen displays and indoor lighting can affect how colors appear.
+                    Compare colors in natural daylight whenever possible.</div>
+            </details>
+            <details>
+                <summary>3. Gray Percentage Matters</summary>
+                <div class="color-help-faq__body">If your natural hair includes gray, choosing the right gray percentage
+                    can make your hair system look more natural and seamless.</div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<style>
+    #color-help-app * {
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    #color-help-app .colorHelpTitle {
+        font-size: 16px;
+        margin-bottom: 18px;
+        font-weight: 600;
+    }
+
+    #color-help-app .colorList {
+        background-color: #F5F5F7;
+        padding: 15px 5px;
+        margin-top: 10px;
+    }
+
+    #color-help-app .colorList .text {
+        font-size: 10px;
+        line-height: 10px;
+        display: block;
+        text-align: center;
+        margin-top: 4px;
+    }
+
+    #color-help-app .colorHelpTabBox {
+        margin-top: 15px;
+    }
+
+    #color-help-app .tabTitle {
+        font-size: 12px;
+        margin-bottom: 11px;
+        font-weight: 600;
+    }
+
+    #color-help-app .tabNavList {
+        display: flex;
+        flex-wrap: wrap;
+        list-style: none;
+        padding: 0;
+        column-gap: 6px;
+    }
+
+    #color-help-app .tabNav-p {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    #color-help-app .tabNavList .tab-nav-item,
+    #color-help-app .navDiv,
+    #color-help-app .tabNavList .filter-tab {
+        border: solid 1px #000;
+        padding: 3px 10px;
+        font-size: 9px;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+    }
+
+    #color-help-app .navDiv {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #color-help-app .active-tab-nav {
+        background-color: #000 !important;
+        color: #fff !important;
+    }
+
+    #color-help-app .tabColorList {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        row-gap: 11px;
+        margin-top: 25px;
+    }
+
+    #color-help-app .tabColorList>.tab-card {
+        padding: 8px 9px;
+        background-color: #F5F5F7;
+        width: calc(50% - 1px);
+        cursor: pointer;
+        position: relative;
+        border: 1px solid transparent;
+    }
+
+    #color-help-app .tabColorList>.tab-card.active-card {
+        border: 1px solid #000;
+        background: #e8e8ed;
+    }
+
+    #color-help-app .tabColorList h3 {
+        font-size: 10px;
+        margin-bottom: 4px;
+        font-weight: 600;
+    }
+
+    #color-help-app .imgBox,
+    #color-help-app .vdoBox {
+        display: flex;
+        width: 100%;
+    }
+
+    #color-help-app .vdoBox {
+        flex-wrap: wrap;
+    }
+
+    #color-help-app .tabColorList .imgBox {
+        column-gap: 4px;
+    }
+
+    #color-help-app .imgBox .imgDiv,
+    #color-help-app .vdoBox .vdoDiv {
+        flex: 1;
+        min-width: 0;
+        display: block;
+    }
+
+    #color-help-app .vdoBox>div {
+        width: 50%;
+    }
+
+    #color-help-app .vdoBox .vdoDiv {
+        padding: 6px;
+    }
+
+    #color-help-app .imgBox .imgDiv img,
+    #color-help-app .vdoBox .vdoDiv video {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    #color-help-app .colorHelp_button {
+        font-size: 9px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: solid 1px #999999;
+        gap: 10px;
+    }
+
+    #selected-color-text {
+        display: inline-block;
+    }
+
+    #color-help-app .colorHelp_div {
+        color: #fff;
+        background-color: #0A0A0A;
+        padding: 3px 10px;
+        height: 100%;
+    }
+
+    /* 主图选中状态切换 */
+    #color-help-app .main-img-item {
+        flex: 1;
+        min-width: 0;
+        position: relative;
+        padding: 4px;
+        cursor: pointer;
+    }
+
+    #color-help-app .main-img-inner {
+        padding: 5px;
+    }
+
+    #color-help-app .main-img-inner.active-img {
+        border: 1px solid #000;
+        padding: 4px;
+        background: #fff;
+    }
+
+    /* 复选框样式 */
+    #color-help-app .checkbox-icon {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        width: 11px;
+        height: 11px;
+        background-color: #BBC8E6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+    }
+
+    /* 静态内容文字样式 */
+    #color-help-app h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+        margin-top: 10px;
+    }
+
+    #color-help-app p {
+        font-size: 9px;
+        line-height: 1.5;
+        color: #555;
+        margin-bottom: 10px;
+    }
+
+    .modal.modal--for-product svg {
+        font-size: 15px;
+    }
+
+    #color-help-app #watch-video-btn {
+        white-space: nowrap;
+    }
+
+    @media screen and (min-width:767px) {
+        #color-help-app .colorHelpTitle {
+            font-size: 32px;
+        }
+
+        #color-help-app .tabTitle {
+            font-size: 20px;
+        }
+
+        #color-help-app .colorList .text {
+            font-size: 16px;
+            line-height: 16px;
+            margin-top: 10px;
+        }
+
+        #color-help-app h3 {
+            font-size: 20px;
+        }
+
+        #color-help-app .tabNavList .tab-nav-item,
+        #color-help-app .navDiv,
+        #color-help-app .tabNavList .filter-tab {
+            font-size: 18px;
+            padding: 5px 20px;
+        }
+
+        #color-help-app .main-img-inner.active-img {
+            padding: 8px;
+        }
+
+        #color-help-app .tabColorList h3 {
+            font-size: 16px;
+        }
+
+        #color-help-app .tabColorList {
+            row-gap: 20px;
+        }
+
+        #color-help-app .tabColorList>.tab-card {
+            width: calc(50% - 10px);
+        }
+
+        #color-help-app .colorHelp_button {
+            font-size: 16px;
+        }
+
+        .modal.modal--for-product svg {
+            font-size: 30px;
+        }
+
+        #color-help-app .checkbox-icon {
+            width: 22px;
+            height: 22px;
+        }
+
+        #color-help-app .checkbox-icon svg {
+            font-size: 20px;
+        }
+
+        #color-help-app #watch-video-btn {
+            gap: 10px;
+        }
+
+        #color-help-app .vdoBox>div>div {
+            padding: 13px !important;
+        }
+
+        #color-help-app p {
+            font-size: 14px;
+        }
+    }
+
+    @media screen and (max-width:768px) {
+        #color-help-app .imgBox {
+            flex-wrap: wrap;
+        }
+
+        #color-help-app .main-img-item {
+            width: 50%;
+            flex: auto;
+        }
+    }
+</style>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+
+    const json = [
+        {
+            colorList: [
+                {
+                    colorTag: 'Black',
+                    colorLabel: '#1  |  #1C  |  #1B  |  #2',
+                    imageList: [{
+                        title: '#1 - Jet Black',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/1-Jet-Black_44e69e59-3407-4c44-b18d-52b8de0cf8c5.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/8be2949842794a9dbbd8f5ce51b0dbb5.mp4',
+                    }, {
+                        title: '#1C - Black',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/1C-Black_4a2b92de-d950-46a7-b252-b5df6ee72873.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/0ac377b839274c9085b856fee8be828e.mp4'
+                    }, {
+                        title: '#1B - Off Black',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/1B-Off-Black_18155337-aafe-400a-821e-7e7ff2139235.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/f38a5a2b9ebb4589aef443235c1352e1.mp4'
+                    }, {
+                        title: '#2 - Darkest Brown',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/2-Darkest-Brown_73b13fcd-f5d0-4074-b484-6bcc371add3e.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/a51885a8c8bf4a38ae803b3fc8a7e394.mp4'
+                    }]
+                },
+                {
+                    colorTag: 'Black',
+                    colorLabel: '#1B  |  #2  |  #3  |  #4',
+                    imageList: [{
+                        title: '#1B - Off Black',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/1B-Off-Black_18155337-aafe-400a-821e-7e7ff2139235.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/f38a5a2b9ebb4589aef443235c1352e1.mp4'
+                    }, {
+                        title: '#2 - Darkest Brown',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/2-Darkest-Brown_73b13fcd-f5d0-4074-b484-6bcc371add3e.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/a51885a8c8bf4a38ae803b3fc8a7e394.mp4'
+                    }, {
+                        title: '#3 - Dark Brown',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/3-Dark-Brown_5c29c35a-248f-4fbd-b391-6712dadb30cd.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/bed703d9742c44b1be984f039d89f13c.mp4'
+                    }, {
+                        title: '#4 - Medium Brown',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/4-Medium-Brown_88606250-33be-4968-a701-c37b08e5270a.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/d3dfc0ceb9e542e5871d4837f6c7a370.mp4'
+                    }]
+                },
+                {
+                    colorTag: 'Brown',
+                    colorLabel: '#3  |  #4  |  #ASH4  |  #5',
+                    imageList: [{
+                        title: '#3 - Dark Brown',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/3-Dark-Brown_5c29c35a-248f-4fbd-b391-6712dadb30cd.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/bed703d9742c44b1be984f039d89f13c.mp4'
+                    }, {
+                        title: '#4 - Medium Brown',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/4-Medium-Brown_88606250-33be-4968-a701-c37b08e5270a.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/d3dfc0ceb9e542e5871d4837f6c7a370.mp4'
+                    }, {
+                        title: '#ASH4',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/ASH4_3b1e05bc-9b88-48b6-ba07-1500863825ca.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/775717535b0448a49c2516db56e84fbe.mp4'
+                    }, {
+                        title: '#5 - Cool Toned Brown',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/5-Cool-Toned-Brown_3c1cdb4e-acbe-45c3-a574-2178ef558ec3.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/224dba07578e49cba64a78a39868df5d.mp4'
+                    }]
+                },
+                {
+                    colorTag: 'Brown',
+                    colorLabel: '#5  |  #6  |  #7  |  #ASH7',
+                    imageList: [{
+                        title: '#5 - Cool Toned Brown',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/5-Cool-Toned-Brown_3c1cdb4e-acbe-45c3-a574-2178ef558ec3.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/224dba07578e49cba64a78a39868df5d.mp4'
+                    }, {
+                        title: '#6 - Chestnut Brown',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/6-Chestnut-Brown_89a55732-061e-4210-8e3d-1656f28c6ee2.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/376dee6d9b3243ea84e79695df85f98c.mp4'
+                    }, {
+                        title: '#7 - Lightest Brown',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/7-Lightest-Brown_15f334d4-b189-4430-b402-462c0c6c06c7.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/71dd0bd4dafa445aa7f4f8703c6a52eb.mp4'
+                    }, {
+                        title: '#ASH7',
+                        imgUrl: 'https://cdn.shopify.com/s/files/1/0736/6213/6477/files/ASH7_ee29d6ca-5ad2-4746-9494-1a2380b5baf0.jpg?v=1795759402',
+                        videoUrl: 'https://cdn.shopify.com/videos/c/o/v/c9bdab4084d143458e4a07d5cc027a36.mp4'
+                    }]
+                }
+            ]
+        }
+    ];
+
+    // ================= 状态变量 =================
+    let activeGroupIndex = 0;
+    let activeItemIndex = 0;
+    let isVideoMode = false;
+    let currentFilter = 'All';
+    let selectedColorTitle = null;
+
+    // ================= YouTube API =================
+    let ytPlayers = [];
+    let ytApiReadyResolve;
+    const ytApiReady = new Promise(resolve => { ytApiReadyResolve = resolve; });
+    window.onYouTubeIframeAPIReady = function () {
+        ytApiReadyResolve();
+    };
+
+
+    // ================= DOM 元素 =================
+    const mainDisplayBox = document.getElementById('main-display-box');
+    const colorCardsContainer = document.getElementById('color-cards-container');
+    const watchVideoBtn = document.getElementById('watch-video-btn');
+    const viewPhotosBtn = document.getElementById('view-photos-btn');
+    const playAllBtn = document.getElementById('play-all-btn');
+    const modeTabs = document.querySelectorAll('.tab-nav-item');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const colorHelpDiv = document.getElementById('selected-color-display');
+    const colorHelpText = document.getElementById('selected-color-text');
+
+    // 判断某组是否包含当前全局选中的色值
+    function groupHasSelected(item) {
+        if (!selectedColorTitle) return false;
+        return item.imageList.some(img => img.title === selectedColorTitle);
+    }
+    // 给url添加jsapi参数
+    function withJsApi(url) {
+        if (!url) return url;
+        const sep = url.includes('?') ? '&' : '?';
+        if (url.includes('enablejsapi=1')) return url;
+        return url + sep + 'enablejsapi=1';
+    }
+    // 销毁所有 YouTube 播放器实例
+    function destroyYtPlayers() {
+        ytPlayers.forEach(p => {
+            try { p.destroy(); } catch (e) { }
+        });
+        ytPlayers = [];
+    }
+
+
+    // ================= 渲染主显示区 =================
+    function renderMainDisplay() {
+        const targetItem = json[0].colorList[activeItemIndex];
+        if (!targetItem) return;
+
+        const hasSelected = groupHasSelected(targetItem);
+
+        // 销毁所有 YouTube 播放器实例
+        destroyYtPlayers();
+
+        let html = '';
+        if (!isVideoMode) {
+            html += '<div class="imgBox">';
+            targetItem.imageList.forEach((img) => {
+                const isActiveImg = hasSelected && img.title === selectedColorTitle;
+                const innerClass = isActiveImg ? 'main-img-inner active-img' : 'main-img-inner';
+
+                html += `
+                    <div class="main-img-item" onclick="handleMainImageClick('${img.title}')">
+                        <div class="${innerClass}">
+                            ${isActiveImg ? `
+                                <div class="checkbox-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width: 10px; height: 10px;">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                            ` : ''}
+                            <div class="imgDiv">
+                                <img src="${img.imgUrl}" alt="${img.title}" style="width: 100%; display: block;">
+                            </div>
+                        </div>
+                        <span class="text">${img.title}</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+        } else {
+            html += '<div class="vdoBox">';
+            targetItem.imageList.forEach((img, i) => {
+                const isActiveVdo = hasSelected && img.title === selectedColorTitle;
+                const borderStyle = isActiveVdo
+                    ? 'border: 1px solid #000; padding: 4px; background: #fff; height: 100%; box-sizing: border-box;'
+                    : 'padding: 5px; height: 100%; box-sizing: border-box;';
+
+                let mediaHtml = '';
+                if (img.youtubeUrl) {
+                    const iframeId = `yt-player-${activeItemIndex}-${i}`;
+                    mediaHtml = `
+                    <iframe
+                        id="${iframeId}"
+                        src="${withJsApi(img.youtubeUrl)}"
+                        title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                        style="width: 100%; height: 100%; display: block; aspect-ratio: 16 / 9;">
+                    </iframe>
+                `;
+                } else {
+                    mediaHtml = `
+                    <video
+                        src="${img.videoUrl}"
+                        poster="${img.imgUrl}"
+                        controls
+                        preload="none"
+                        style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                        class="main-video"></video>
+                `;
+                }
+
+                html += `
+                <div style="width: 50%; padding: 6px;">
+                    <div style="${borderStyle}">
+                        ${mediaHtml}
+                    </div>
+                </div>
+            `;
+            });
+            html += '</div>';
+        }
+        mainDisplayBox.innerHTML = html;
+
+        watchVideoBtn.style.display = isVideoMode ? 'none' : 'inline-flex';
+        viewPhotosBtn.style.display = isVideoMode ? 'block' : 'none';
+        playAllBtn.style.display = isVideoMode ? 'inline-flex' : 'none';
+
+        // 初始化 YouTube 播放器
+        if (isVideoMode) {
+            initYtPlayers(targetItem);
+        }
+    }
+
+    // ================= 初始化 YouTube 播放器 =================
+    function initYtPlayers(targetItem) {
+        ytApiReady.then(() => {
+            // DOM 可能已被下一次渲染替换，重新查一遍当前存在的 iframe
+            const iframes = mainDisplayBox.querySelectorAll('iframe[id^="yt-player-"]');
+            iframes.forEach(iframe => {
+                // 避免对同一个 iframe 重复创建
+                if (ytPlayers.some(p => p.getIframe && p.getIframe() === iframe)) return;
+                try {
+                    const player = new YT.Player(iframe.id, {
+                        events: {
+                            onReady: () => { /* 就绪，可忽略 */ }
+                        }
+                    });
+                    ytPlayers.push(player);
+                } catch (e) {
+                    console.warn('YouTube 玩家初始化失败:', e);
+                }
+            });
+        });
+    }
+
+    // ================= 渲染下方卡片 =================
+    function renderColorCards() {
+        let html = '';
+        json[0].colorList.forEach((item, idx) => {
+            if (currentFilter !== 'All' && item.colorTag !== currentFilter) return;
+
+            const isActive = idx === activeItemIndex;
+            const cardClass = isActive ? 'tab-card active-card' : 'tab-card';
+
+            html += `
+                <div class="${cardClass}" data-index="${idx}" onclick="setActiveColor(0, ${idx})">
+                    ${isActive ? `
+                        <div class="checkbox-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width: 10px; height: 10px;">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                    ` : ''}
+                    <h3>${item.colorLabel}</h3>
+                    <div class="imgBox">
+                        ${item.imageList.map(img => `
+                            <div class="imgDiv">
+                                <img src="${img.imgUrl}" alt="${img.title}">
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        });
+        colorCardsContainer.innerHTML = html;
+    }
+
+    // 点击大图：全局覆盖选中值
+    window.handleMainImageClick = function (title) {
+        selectedColorTitle = title;         // 全局唯一选中值被覆盖
+        syncWithProductPage(title);         // 同步商品页，并控制黑条
+        renderMainDisplay();                // 刷新本组选中态
+    }
+
+    // 点击下方卡片：切换组
+    window.setActiveColor = function (gIndex, iIndex) {
+        activeGroupIndex = gIndex;
+        activeItemIndex = iIndex;
+
+        // 切换组不修改 selectedColorTitle，大图会自动判断是否高亮
+        renderColorCards();
+        renderMainDisplay();
+    }
+
+    // 联动 Shopify 原生单选按钮，并【决定黑条的显示和隐藏】
+    window.syncWithProductPage = function (title) {
+        if (typeof document === 'undefined') return;
+
+        const radioInputs = document.querySelectorAll('.option-selector__btns input[type="radio"]');
+        let matched = false;
+
+        radioInputs.forEach(input => {
+            if (input.value.trim() === title.trim()) {
+                input.checked = true;
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+                matched = true;
+            }
+        });
+
+        if (!matched) {
+            const colorCodeMatch = title.match(/^#?([A-Za-z0-9]+)/);
+            if (colorCodeMatch) {
+                const colorCode = colorCodeMatch[1];
+                radioInputs.forEach(input => {
+                    if (input.value.startsWith(colorCode + ' ') || input.value === colorCode) {
+                        input.checked = true;
+                        input.dispatchEvent(new Event('change', { bubbles: true }));
+                        input.dispatchEvent(new Event('input', { bubbles: true }));
+                        matched = true;
+                    }
+                });
+            }
+        }
+
+        // 【修改点】根据匹配结果控制黑条
+        if (matched) {
+            colorHelpText.textContent = title;
+            colorHelpDiv.style.display = 'block';
+        } else {
+            colorHelpDiv.style.display = 'none';
+        }
+    }
+
+    // ================= 播放所有视频 =================
+    playAllBtn.addEventListener('click', function () {
+        if (!isVideoMode) return;
+
+        // 1) 原生 <video>
+        const videos = document.querySelectorAll('.main-video');
+        videos.forEach(video => {
+            video.currentTime = 0;
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    video.muted = true;
+                    video.play().catch(e => console.error('静音播放失败:', e));
+                });
+            }
+        });
+
+        // 2) YouTube 玩家
+        ytApiReady.then(() => {
+            ytPlayers.forEach(player => {
+                try {
+                    // 先静音，规避浏览器自动播放策略；用户可自行取消静音
+                    player.mute();
+                    player.seekTo(0, true);
+                    player.playVideo();
+                } catch (e) {
+                    console.warn('YouTube 播放失败:', e);
+                }
+            });
+        });
+    });
+
+    // ================= 事件监听 =================
+    playAllBtn.addEventListener('click', function () {
+        if (!isVideoMode) return;
+        const videos = document.querySelectorAll('.main-video');
+        videos.forEach(video => {
+            video.currentTime = 0;
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    video.muted = true;
+                    video.play().catch(e => console.error("静音播放失败:", e));
+                });
+            }
+        });
+    });
+
+    modeTabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+            const mode = this.getAttribute('data-mode');
+            isVideoMode = (mode === 'video');
+
+            modeTabs.forEach(t => t.classList.remove('active-tab-nav'));
+            this.classList.add('active-tab-nav');
+
+            renderMainDisplay();
+        });
+    });
+
+    filterTabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+            currentFilter = this.getAttribute('data-filter');
+
+            filterTabs.forEach(t => t.classList.remove('active-tab-nav'));
+            this.classList.add('active-tab-nav');
+
+            // 不修改 activeItemIndex，保持大图状态
+            renderColorCards();
+            renderMainDisplay();
+        });
+    });
+
+    watchVideoBtn.addEventListener('click', function () {
+        isVideoMode = true;
+        modeTabs.forEach(t => t.classList.remove('active-tab-nav'));
+        document.querySelector('[data-mode="video"]').classList.add('active-tab-nav');
+        renderMainDisplay();
+    });
+
+    viewPhotosBtn.addEventListener('click', function () {
+        isVideoMode = false;
+        modeTabs.forEach(t => t.classList.remove('active-tab-nav'));
+        document.querySelector('[data-mode="photo"]').classList.add('active-tab-nav');
+        renderMainDisplay();
+    });
+
+    // ================= 初始化 =================
+    // 默认全部隐藏，且不写死 #1，等用户点击或者匹配到商品页再显示
+    colorHelpDiv.style.display = 'none';
+    colorHelpText.textContent = '';
+
+    renderColorCards();
+    renderMainDisplay();
+</script>

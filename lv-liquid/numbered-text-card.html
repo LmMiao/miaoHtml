@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+
+<body>
+    <style>
+        .ntc-flex {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .ntc-flex-div {
+            position: relative;
+        }
+
+        .count {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 23px;
+            height: 23px;
+            background-color: #BBC8E6;
+            border-radius: 100%;
+            font-size: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ntc-flex {
+            padding: 0 15px;
+        }
+
+        .ntc-flex-div {
+            background-color: #F5F5F7;
+            padding: 25px 10px;
+        }
+
+        .ntc-flex-div .title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .ntc-flex-div .editor {
+            font-size: 11px;
+        }
+
+        @media screen and (min-width: 768px) {
+            .ntc-flex {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 27px;
+            }
+
+            .count {
+                height: 46px;
+                width: 46px;
+                font-size: 28px;
+            }
+
+            .ntc-flex-div {
+                padding: 44px 30px;
+            }
+
+            .ntc-flex-div .title {
+                font-size: 20px;
+                margin-bottom: 17px;
+            }
+
+            .ntc-flex-div .editor {
+                font-size: 16px;
+            }
+        }
+    </style>
+    <div class="section-box numbered-text-card">
+        <div class="ntc-flex">
+            <div class="ntc-flex-div">
+                <span class="count">1</span>
+                <h3 class="title">Share Your Story 💬 </h3>
+                <div class="editor">Share a real experience that helps others choose a hair system, avoid mistakes, or
+                    feel more
+                    confident.</div>
+            </div>
+            <div class="ntc-flex-div">
+                <span class="count">2</span>
+                <h3 class="title">Share Your Story 💬 </h3>
+                <div class="editor">Share a real experience that helps others choose a hair system, avoid mistakes, or
+                    feel more
+                    confident.</div>
+            </div>
+            <div class="ntc-flex-div">
+                <span class="count">3</span>
+                <h3 class="title">Share Your Story 💬 </h3>
+                <div class="editor">Share a real experience that helps others choose a hair system, avoid mistakes, or
+                    feel more
+                    confident.</div>
+            </div>
+            <div class="ntc-flex-div">
+                <span class="count">4</span>
+                <h3 class="title">Share Your Story 💬 </h3>
+                <div class="editor">Share a real experience that helps others choose a hair system, avoid mistakes, or
+                    feel more
+                    confident.</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

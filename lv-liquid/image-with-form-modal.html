@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+
+<body>
+    <style>
+        .iwfm-box {
+            display: grid;
+            gap: 13px;
+            padding: 15px;
+        }
+
+        .iwfm-flex {
+            background-color: #EAEEF7;
+            padding: 14px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .iwfm-flex .title {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            margin-top: 0;
+        }
+
+        .iwfm-flex .title img {
+            margin-right: 5px;
+            width: 20px;
+            height: 20px;
+        }
+
+        .iwfm-flex .editor {
+            font-size: 12px;
+            max-width: 164px;
+        }
+
+        .iwfm-img {
+            height: 100px;
+        }
+
+        @media screen and (min-width: 768px) {
+            .iwfm-box {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 64px;
+            }
+
+            .iwfm-flex {
+                padding: 28px 33px;
+            }
+
+            .iwfm-flex .title {
+                font-size: 28px;
+                margin-bottom: 15px;
+            }
+
+            .iwfm-flex .title img {
+                width: 40px;
+                height: 40px;
+                margin-right: 10px;
+            }
+
+            .iwfm-img {
+                height: 200px;
+                width: auto;
+            }
+
+            .iwfm-flex .editor {
+                font-size: 20px;
+                max-width: 328px;
+            }
+        }
+    </style>
+    <div class="iwfm-box">
+        <div class="iwfm-flex">
+            <div class="">
+                <h3 class="title">
+                    <img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/proicons--photo_1.svg?v=1789115501"
+                        alt="" width="20" height="20">
+                    Photo Share >
+                </h3>
+                <div class="editor">
+                    Get 1,000 Points when your photo review is approved.
+                    (100 points = $1)
+                </div>
+            </div>
+            <img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/img1_af039eab-8ea5-4ce0-a6da-cebd1fa4f01e.jpg?v=1789115501"
+                alt="" width="100" height="100" class="iwfm-img">
+        </div>
+        <div class="iwfm-flex">
+            <div class="">
+                <h3 class="title">
+                    <img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/proicons--photo_1.svg?v=1789115501"
+                        alt="" width="20" height="20">
+                    Photo Share >
+                </h3>
+                <div class="editor">
+                    Get 1,000 Points when your photo review is approved.
+                    (100 points = $1)
+                </div>
+            </div>
+            <img src="https://cdn.shopify.com/s/files/1/0736/6213/6477/files/Group_73.png?v=1789115825" alt=""
+                width="131" height="109" class="iwfm-img">
+        </div>
+    </div>
+</body>
+
+</html>
