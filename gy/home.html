@@ -21,9 +21,73 @@
         .icon-list .title{
             font-size: 11px;
             margin-top: 9px;
+            color: #222222;
+            font-weight: 500;
         }
         .icon-list .text{
             font-size: 10px;
+            color: #222222;
+            line-height: 12px;
+        }
+        /*  */
+        .home-title{
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .home-button a{
+            background-color: #000000;
+            color: #fff;
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 20px;
+        }
+        /*  */
+        .section-vhts .uk-slider-items{
+            margin-left: -27px;
+        }
+        .section-vhts .slide-col{
+            margin-left: 27px;
+        }
+        .section-vhts .slide-col .text{
+            font-size: 12px;
+            margin-top: 23px;
+            color: #222;
+            text-align: center;
+        }
+        /*  */
+        .section-emc .list{
+            row-gap: 8px;
+            margin-left: -20px;
+        }
+        .emc-col{
+            margin-left: 20px;
+            width: calc(50% - 20px);
+        }
+        .emc-col>div{
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .emc-col>div .mainImg{
+            display: block;
+        }
+        .emc-col>div .title{
+            position: absolute;
+            left: 10px;
+            width: calc(100% - 20px);
+            bottom: 15px;
+            background-color: #BE8947;
+            color: #fff;
+            font-weight: 500;
+            font-size: 13px;
+            text-align: center;
+            border-radius: 50px;
+            padding: 5px 6px;
+            box-sizing: border-box;
+        }
+        .emc-col>div .text,.emc-col>div .smallImg{
+            display: none;
         }
     </style>
 </head>
@@ -38,87 +102,77 @@
             </div>
         </div>
         <div class="uk-flex uk-flex-row@m uk-flex-column uk-flex-middle">
-            <img src="https://img-va.myshopline.com/image/store/1690851318558/icon-1.svg?w=88&h=88" alt="" width="88" height="88">
+            <img src="https://img-va.myshopline.com/image/store/1690851318558/icon-2.svg?w=88&h=88" alt="" width="88" height="88">
             <div>
                 <h3 class="title">Quality Assured</h3>
-                <p class="text">3-Stage Quality Checks</p>
+                <p class="text">3-Stage Quality <br> Checks</p>
             </div>
         </div>
         <div class="uk-flex uk-flex-row@m uk-flex-column uk-flex-middle">
-            <img src="https://img-va.myshopline.com/image/store/1690851318558/icon-1.svg?w=88&h=88" alt="" width="88" height="88">
+            <img src="https://img-va.myshopline.com/image/store/1690851318558/icon-3.svg?w=88&h=88" alt="" width="88" height="88">
             <div>
                 <h3 class="title">Salon-Ready Colors</h3>
-                <p class="text">40+ Salon-Ready Colors</p>
+                <p class="text">40+ Salon-Ready <br> Colors</p>
             </div>
         </div>
         <div class="uk-flex uk-flex-row@m uk-flex-column uk-flex-middle">
-            <img src="https://img-va.myshopline.com/image/store/1690851318558/icon-1.svg?w=88&h=88" alt="" width="88" height="88">
+            <img src="https://img-va.myshopline.com/image/store/1690851318558/icon-4.svg?w=88&h=88" alt="" width="88" height="88">
             <div>
                 <h3 class="title">Global Supply</h3>
-                <p class="text">100+ Countries Served</p>
+                <p class="text">100+ Countries <br> Served</p>
             </div>
         </div>
     </div>
 
-    <div class="uk-container">
-        <h2>Versatile Hair Topper Solutions</h2>
+    <div class="home-page uk-container section-vhts">
+        <h2 class="home-title">Versatile Hair Topper Solutions</h2>
         <div uk-slider>
 
             <div class="uk-position-relative">
 
                 <div class="uk-slider-container">
                     <div class="uk-slider-items uk-child-width-1-2 uk-child-width-1-3@s uk-child-width-1-4@m">
-                        <div>
+                        <div class="slide-col">
                             <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img1.jpg?w=315&h=398" width="315" height="398" alt="">
-                            <div>
-                                <p>- Easy Installation
-                                - Reusable & Long-Lasting
+                            <div class="text">
+                                <p>- Easy Installation <br>
+                                - Reusable & Long-Lasting <br>
                                 - Time-Saving</p>
                             </div>
                         </div>
-                        <div>
-                            <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img1.jpg?w=315&h=398" width="315" height="398" alt="">
-                            <div>
-                                <p>- Easy Installation
-                                - Reusable & Long-Lasting
+                        <div class="slide-col">
+                            <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img2.jpg?w=315&h=398" width="315" height="398" alt="">
+                            <div class="text">
+                                <p>- Easy Installation <br>
+                                - Reusable & Long-Lasting <br>
                                 - Time-Saving</p>
                             </div>
                         </div>
-                        <div>
-                            <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img1.jpg?w=315&h=398" width="315" height="398" alt="">
-                            <div>
-                                <p>- Easy Installation
-                                - Reusable & Long-Lasting
+                        <div class="slide-col">
+                            <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img3.jpg?w=315&h=398" width="315" height="398" alt="">
+                            <div class="text">
+                                <p>- Easy Installation <br>
+                                - Reusable & Long-Lasting <br>
                                 - Time-Saving</p>
                             </div>
                         </div>
-                        <div>
-                            <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img1.jpg?w=315&h=398" width="315" height="398" alt="">
-                            <div>
-                                <p>- Easy Installation
-                                - Reusable & Long-Lasting
+                        <div class="slide-col">
+                            <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img4.jpg?w=315&h=398" width="315" height="398" alt="">
+                            <div class="text">
+                                <p>- Easy Installation <br>
+                                - Reusable & Long-Lasting <br>
                                 - Time-Saving</p>
                             </div>
                         </div>
-                        <div>
-                            <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img1.jpg?w=315&h=398" width="315" height="398" alt="">
-                            <div>
-                                <p>- Easy Installation
-                                - Reusable & Long-Lasting
+                        <div class="slide-col">
+                            <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img5.jpg?w=315&h=398" width="315" height="398" alt="">
+                            <div class="text">
+                                <p>- Easy Installation <br>
+                                - Reusable & Long-Lasting <br>
                                 - Time-Saving</p>
                             </div>
                         </div>
-                    </div>
-                </div>
-
-                <div class="uk-hidden@s uk-light">
-                    <a class="uk-position-center-left uk-position-small" href uk-slidenav-previous uk-slider-item="previous"></a>
-                    <a class="uk-position-center-right uk-position-small" href uk-slidenav-next uk-slider-item="next"></a>
-                </div>
-
-                <div class="uk-visible@s">
-                    <a class="uk-position-center-left-out uk-position-small" href uk-slidenav-previous uk-slider-item="previous"></a>
-                    <a class="uk-position-center-right-out uk-position-small" href uk-slidenav-next uk-slider-item="next"></a>
+                    </div> 
                 </div>
 
             </div>
@@ -126,6 +180,60 @@
             <ul class="uk-slider-nav uk-dotnav uk-flex-center uk-margin"></ul>
 
         </div>
+
+        <div class="home-button uk-text-center">
+            <a href="">VIEW ALL TOPPERS</a>
+        </div>
+    </div>
+
+    <div class="home-page uk-container section-emc">
+        <h2 class="home-title">Explore More Collections</h2>
+        <div class="list uk-flex uk-flex-wrap">
+            <div class="emc-col">
+                <div>
+                    <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-img1.jpg?w=311&h=311" alt="" width="314" height="314">
+                    <div>
+                        <h3 class="title">Hair Extensions</h3>
+                        <p class="text">Learn more</p>
+                        <img class="smallImg" src="" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="emc-col">
+                <div>
+                    <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-img1.jpg?w=311&h=311" alt="" width="314" height="314">
+                    <div>
+                        <h3 class="title">Hair Extensions</h3>
+                        <p class="text">Learn more</p>
+                        <img class="smallImg" src="" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="emc-col">
+                <div>
+                    <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-img1.jpg?w=311&h=311" alt="" width="314" height="314">
+                    <div>
+                        <h3 class="title">Hair Extensions</h3>
+                        <p class="text">Learn more</p>
+                        <img class="smallImg" src="" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="emc-col">
+                <div>
+                    <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-img1.jpg?w=311&h=311" alt="" width="314" height="314">
+                    <div>
+                        <h3 class="title">Hair Extensions</h3>
+                        <p class="text">Learn more</p>
+                        <img class="smallImg" src="" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-page uk-container section-kb">
+
     </div>
 
 </body>
