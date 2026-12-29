@@ -9,92 +9,200 @@
     <script src="../js/uikit-icons.min.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
-        *,p,h3{
+        *,
+        *::before,
+        *::after{
+            box-sizing: border-box;
+        }
+        *,
+        p,
+        h2,
+        h3{
             margin: 0;
         }
+        :root{
+            /* 字号：375px 手机 -> 1600px 桌面平滑缩放，超出区间自动锁定上下限 */
+            --fs-icon-title:  clamp(11px, calc(5.18px + 1.55vw), 30px);
+            --fs-icon-text:   clamp(10px, calc(5.71px + 1.14vw), 24px);
+            --fs-title:       clamp(22px, calc(14.04px + 2.12vw), 48px);
+            --fs-slide-text:  clamp(12px, calc(8.33px + 0.98vw), 24px);
+            --fs-btn:         clamp(14px, calc(8.49px + 1.47vw), 28px);
+            --fs-btn-sm:      clamp(12px, calc(5.88px + 1.63vw), 28px);
+            --fs-emc-title:   clamp(13px, calc(5.96px + 1.88vw), 36px);
+            --fs-emc-text:    clamp(16px, calc(7.10px + 1.55vw), 32px);
+            --fs-kb-desc:     clamp(14px, calc(7.55px + 1.28vw), 26px);
+            --fs-step-num:    clamp(28px, calc(18.37px + 1.84vw), 48px);
+            --fs-step-text:   clamp(12px, calc(6.12px + 1.22vw), 20px);
+            --fs-kb-title:    clamp(14px, calc(7.14px + 1.31vw), 28px);
+            --fs-about-title: clamp(18px, calc(11.67px + 1.27vw), 32px);
+            --fs-about-p:     clamp(13px, calc(10.24px + 0.73vw), 22px);
+            --fs-faq-title:   clamp(16px, calc(11.71px + 1.14vw), 30px);
+            --fs-faq-text:    clamp(14px, calc(11.55px + 0.65vw), 22px);
+
+            /* 间距：同样随视口平滑过渡 */
+            --space-section:     clamp(40px, calc(40.82px + 2.45vw), 80px);
+            --space-title:       clamp(24px, calc(10.90px + 4.08vw), 80px);
+            --space-title-faq:   clamp(24px, calc(15.31px + 2.17vw), 50px);
+            --space-button:      clamp(30px, calc(24.90px + 1.35vw), 48px);
+            --space-slide-text:  clamp(14px, calc(11.65px + 0.90vw), 26px);
+            --pad-icon-list:     clamp(12px, calc(7.40px + 1.22vw), 30px);
+            --gap-icon-text:     clamp(6px, calc(4.59px + 0.37vw), 10px);
+            --icon-size:         clamp(44px, calc(28.39px + 4.16vw), 88px);
+            --vhts-gap:          clamp(20px, calc(-10px + 8.00vw), 100px);
+            --btn-pad-y:         clamp(5px, calc(3.47px + 0.41vw), 10px);
+            --btn-pad-x:         clamp(18px, calc(11.22px + 1.80vw), 40px);
+            --emc-gap:           clamp(8px, calc(3.67px + 1.15vw), 32px);
+            --emc-content-left:  clamp(14px, calc(7.40px + 1.10vw), 25px);
+            --emc-title-left:    clamp(8px, calc(5.51px + 0.65vw), 16px);
+            --emc-title-bottom:  clamp(10px, calc(7.40px + 0.82vw), 18px);
+            --emc-title-pad-y:   clamp(4px, calc(3.06px + 0.25vw), 8px);
+            --emc-title-pad-x:   clamp(6px, calc(4.08px + 0.49vw), 12px);
+            --emc-text-gap:      clamp(16px, calc(6.63px + 2.08vw), 40px);
+            --emc-small-size:    clamp(60px, calc(30.82px + 5.26vw), 155px);
+            --verify-pad-y:      clamp(20px, calc(13.26px + 1.71vw), 40px);
+            --verify-pad-x:      clamp(16px, calc(9.18px + 1.84vw), 40px);
+            --verify-title-gap:  clamp(5px, calc(2.55px + 0.65vw), 8px);
+            --verify-steps-gap:  clamp(14px, calc(11.43px + 0.65vw), 22px);
+            --verify-num-size:   clamp(50px, calc(34.69px + 4.08vw), 80px);
+            --verify-step-gap:   clamp(8px, calc(6.12px + 0.49vw), 12px);
+            --verify-btn-gap:    clamp(24px, calc(19.39px + 1.22vw), 32px);
+            --verify-btn-pad-x:  clamp(10px, calc(1.02px + 2.45vw), 40px);
+            --verify-btn-lh:     clamp(30px, calc(16.33px + 3.43vw), 60px);
+            --kb-gap:            clamp(10px, calc(6.12px + 0.86vw), 20px);
+            --kb-title-bottom:   clamp(12px, calc(10.82px + 0.57vw), 20px);
+            --kb-guide-bottom:   clamp(18px, calc(13.26px + 1.29vw), 32px);
+            --kb-guide-pad-x:    clamp(12px, calc(4.08px + 2.00vw), 36px);
+            --about-head-pt:     clamp(24px, calc(16.65px + 1.96vw), 48px);
+            --about-head-pb:     clamp(12px, calc(9.18px + 0.68vw), 20px);
+            --about-title-gap:   clamp(10px, calc(6.94px + 0.82vw), 20px);
+            --about-line-w:      clamp(60px, calc(43.88px + 4.08vw), 110px);
+            --about-line-gap:    clamp(6px, calc(11.51px - 0.34vw), 12px);
+            --about-text-pad-v:  clamp(24px, calc(14.69px + 2.45vw), 55px);
+            --about-text-pad-h:  clamp(18px, calc(10.31px + 2.04vw), 55px);
+            --about-p-gap:       clamp(8px, calc(9.18px - 0.20vw), 12px);
+            --about-btn-gap:     clamp(16px, calc(17.35px - 0.20vw), 23px);
+            --about-btn-lh:      clamp(23px, calc(11.67px + 2.55vw), 60px);
+            --about-btn-pad-x:   clamp(16px, calc(14.69px + 0.58vw), 24px);
+            --faq-pad-x:         clamp(20px, calc(14.88px + 1.63vw), 40px);
+            --faq-pad-y:         clamp(24px, calc(21.43px + 1.22vw), 42px);
+            --faq-row-gap:       clamp(16px, calc(12.65px + 1.71vw), 40px);
+            --faq-col-gap:       clamp(20px, calc(4.08px + 2.86vw), 70px);
+            --faq-content-gap:   clamp(8px, calc(6.12px + 0.49vw), 14px);
+        }
+
+        /* 图标卖点 */
         .home-page.icon-list{
             text-align: center;
-            margin-top: 15px;
+            margin-top: var(--pad-icon-list);
         }
         .icon-list img{
-            width: 44px;
+            width: var(--icon-size);
+            height: auto;
         }
         .icon-list .title{
-            font-size: 11px;
-            margin-top: 9px;
+            font-size: var(--fs-icon-title);
+            margin-top: var(--gap-icon-text);
             color: #222222;
             font-weight: 500;
+            line-height: 1.25;
         }
         .icon-list .text{
-            font-size: 10px;
+            font-size: var(--fs-icon-text);
             color: #222222;
-            line-height: 12px;
+            line-height: 1.3;
         }
-        /*  */
+        .icon-list .uk-dotnav{
+            margin-top: var(--space-button);
+            margin-bottom: var(--space-button);
+        }
+
+        /* 通用区块 */
         .home-page{
-            margin-top: 50px;
+            margin-top: var(--space-section);
         }
         .home-title{
-            font-size: 22px;
+            font-size: var(--fs-title);
             font-weight: bold;
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: var(--space-title);
+            line-height: 1.25;
         }
         .home-button a{
             background-color: #000000;
             color: #fff;
             font-weight: bold;
+            font-size: var(--fs-btn);
             display: inline-block;
-            padding: 5px 20px;
+            padding: var(--btn-pad-y) var(--btn-pad-x);
+            line-height: 1.3;
+            text-decoration: none;
         }
-        /*  */
+
+        /* Versatile Hair Topper Solutions */
         .section-vhts .uk-slider-items{
-            margin-left: -27px;
+            margin-left: calc(-1 * var(--vhts-gap));
         }
         .section-vhts .slide-col{
-            padding-left: 27px;
+            padding-left: var(--vhts-gap);
+        }
+        .section-vhts .slide-col img{
+            display: block;
+            width: 100%;
+            height: auto;
         }
         .section-vhts .slide-col .text{
-            font-size: 12px;
-            margin-top: 23px;
+            font-size: var(--fs-slide-text);
+            margin-top: var(--space-slide-text);
             color: #222;
             text-align: center;
+            line-height: 1.5;
         }
-        /*  */
+        .section-vhts .home-button{
+            margin-top: var(--space-button);
+        }
+
+        /* Explore More Collections */
         .section-emc .list{
-            row-gap: 8px;
-            margin-left: -20px;
+            row-gap: var(--emc-gap);
+            margin-left: calc(-1 * var(--emc-gap));
         }
         .emc-col{
-            margin-left: 20px;
-            width: calc(50% - 20px);
+            margin-left: var(--emc-gap);
+            width: calc(50% - var(--emc-gap));
         }
         .emc-col>div{
             position: relative;
+            aspect-ratio: 1;
+            background-color: #FFF8EE;
             border-radius: 16px;
             overflow: hidden;
         }
         .emc-col>div .mainImg{
             display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
         .emc-col>div .title{
             position: absolute;
-            left: 10px;
-            width: calc(100% - 20px);
-            bottom: 15px;
+            left: var(--emc-title-left);
+            width: calc(100% - 2 * var(--emc-title-left));
+            bottom: var(--emc-title-bottom);
             background-color: #BE8947;
             color: #fff;
             font-weight: 500;
-            font-size: 13px;
+            font-size: var(--fs-emc-title);
             text-align: center;
             border-radius: 50px;
-            padding: 5px 6px;
+            padding: var(--emc-title-pad-y) var(--emc-title-pad-x);
             box-sizing: border-box;
+            line-height: 1.3;
         }
         .emc-col>div .text,.emc-col>div .smallImg{
             display: none;
         }
-        /*  */
+
+        /* Get Verified in Minutes */
         .section-verify{
             padding-left: 0;
             padding-right: 0;
@@ -117,25 +225,27 @@
             background-color: #222222;
             color: #fff;
             text-align: center;
-            padding: 24px 16px 24px;
+            padding: var(--verify-pad-y) var(--verify-pad-x);
         }
         .section-verify .kb-title{
             color: #fff;
-            margin-bottom: 5px;
+            margin-bottom: var(--verify-title-gap);
         }
         .section-verify .kb-desc{
-            font-size: 14px;
+            font-size: var(--fs-kb-desc);
+            line-height: 1.45;
         }
         .section-verify .kb-steps{
             display: flex;
-            margin-top: 20px;
+            margin-top: var(--verify-steps-gap);
         }
         .section-verify .kb-step{
             flex: 1;
             min-width: 0;
+            padding: 0 4px;
         }
         .section-verify .kb-num{
-            width: 50px;
+            width: var(--verify-num-size);
             aspect-ratio: 1;
             margin: 0 auto;
             border-radius: 50%;
@@ -146,38 +256,43 @@
             justify-content: center;
         }
         .section-verify .kb-num span{
-            font-size: 28px;
+            font-size: var(--fs-step-num);
             font-weight: bold;
+            line-height: 1;
         }
         .section-verify .kb-step .title{
-            font-size: 12px;
+            font-size: var(--fs-step-text);
             font-weight: bold;
-            margin-top: 10px;
+            margin-top: var(--verify-step-gap);
             color: #fff;
+            line-height: 1.3;
         }
         .section-verify .kb-step .text{
-            font-size: 12px;
+            font-size: var(--fs-step-text);
             margin-top: 5px;
+            line-height: 1.4;
         }
         .section-verify .kb-button{
-            margin-top: 32px;
+            margin-top: var(--verify-btn-gap);
         }
         .section-verify .kb-button a{
             display: inline-block;
             background-color: #fff;
             color: #000;
-            font-size: 16px;
+            font-size: var(--fs-btn);
             font-weight: bold;
-            line-height: 30px;
-            padding: 0 8px;
+            line-height: var(--verify-btn-lh);
+            padding: 0 var(--verify-btn-pad-x);
             text-decoration: none;
+            white-space: nowrap;
         }
-        /*  */
+
+        /* Knowledge Base */
         .section-kb .kb-list{
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             grid-template-rows: auto auto auto;
-            gap: 10px;
+            gap: var(--kb-gap);
         }
         .section-kb .kb-card{
             position: relative;
@@ -192,13 +307,16 @@
         .section-kb .kb-card .title{
             position: absolute;
             left: 0;
-            bottom: 18px;
+            bottom: var(--kb-title-bottom);
             width: 100%;
             color: #fff;
-            font-size: 14px;
+            font-size: var(--fs-kb-title);
             font-weight: bold;
             text-align: center;
             text-shadow: 0 1px 4px rgba(0,0,0,.4);
+            line-height: 1.2;
+            padding: 0 6px;
+            box-sizing: border-box;
         }
         .section-kb .kb-card--popup{
             grid-column: 1;
@@ -224,7 +342,8 @@
             grid-row: 3;
             aspect-ratio: 213 / 128;
         }
-        /*  */
+
+        /* About Goodyard */
         .about-content{
             position: relative;
         }
@@ -242,18 +361,18 @@
         }
         .section-about .about-title{
             color: #fff;
-            font-size: 18px;
-            margin-bottom: 10px;
+            font-size: var(--fs-about-title);
+            margin-bottom: var(--about-title-gap);
         }
         .section-about .about-head {
-            padding: 30px 0 15px;
+            padding: var(--about-head-pt) 0 var(--about-head-pb);
             text-align: center;
             color: #fff;
         }
         .section-about .about-line{
-            width: 80px;
+            width: var(--about-line-w);
             border-top: 1px solid #fff;
-            margin: 12px auto 0;
+            margin: var(--about-line-gap) auto 0;
         }
         .section-about .about-body{
             display: flex;
@@ -276,39 +395,45 @@
         }
         .section-about .about-text{
             background-color: #FFF8EE;
-            padding: 32px 22px 26px;
+            padding: var(--about-text-pad-v) var(--about-text-pad-h);
             text-align: center;
         }
         .section-about .about-text p{
-            font-size: 13px;
+            font-size: var(--fs-about-p);
             color: #222222;
             text-align: left;
+            line-height: 1.7;
         }
         .section-about .about-text p+p{
-            margin-top: 12px;
+            margin-top: var(--about-p-gap);
         }
         .section-about .about-button{
-            margin-top: 23px;
+            margin-top: var(--about-btn-gap);
         }
         .section-about .about-button a{
             display: inline-block;
             background-color: #222222;
             color: #fff;
-            font-size: 12px;
+            font-size: var(--fs-btn-sm);
             font-weight: bold;
-            line-height: 23px;
-            padding: 0 20px;
+            line-height: var(--about-btn-lh);
+            padding: 0 var(--about-btn-pad-x);
             text-decoration: none;
+            white-space: nowrap;
         }
-        /*  */
+
+        /* FAQ */
         .section-faq{
             background-color: #FFF8EE;
-            padding: 36px 39px 45px;
+            padding: var(--faq-pad-y) var(--faq-pad-x);
+        }
+        .section-faq .home-title{
+            margin-bottom: var(--space-title-faq);
         }
         .section-faq .faq-list{
             display: grid;
             grid-template-columns: 1fr;
-            row-gap: 20px;
+            row-gap: var(--faq-row-gap);
             padding: 0;
             list-style: none;
         }
@@ -317,54 +442,69 @@
         }
         .section-faq .faq-list .uk-accordion-title{
             display: block;
-            font-size: 16px;
+            font-size: var(--fs-faq-title);
             color: #222222;
             text-decoration: none;
             cursor: pointer;
+            line-height: 1.35;
         }
         .section-faq .faq-list .uk-accordion-title::before{
             display: none;
         }
         .section-faq .faq-list .uk-accordion-content{
             display: none !important;
-            margin-top: 10px;
-            font-size: 14px;
+            margin-top: var(--faq-content-gap);
+            font-size: var(--fs-faq-text);
             color: #555555;
+            line-height: 1.6;
         }
         .section-faq .faq-list > li.faq-open > .uk-accordion-content{
             display: block !important;
         }
-        @media screen and (min-width: 768px){
-            .home-page{
-                margin-top: 80px;
+        .uk-dotnav>*>*{
+            background-color: #222 !important;
+        }
+        .uk-dotnav>.uk-active>*{
+            transform: scale(1.3);
+        }
+
+        @media screen and (max-width: 768px){
+            .section-kb .kb-card--guide img{
+                aspect-ratio: 270 / 184;
             }
+        }
+
+        /* 768px+：卡片与图文改为多列布局，尺寸继续流体缩放 */
+        @media screen and (min-width: 768px){
             .section-emc .list{
                 max-width: 1200px;
                 margin: 0 auto;
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
-                gap: 32px;
+                gap: var(--emc-gap);
             }
             .emc-col{
                 width: auto;
                 margin-left: 0;
             }
             .emc-col>div{
-                background-color: #FFF8EE;
+                aspect-ratio: auto;
             }
             .emc-col>div .emc-content{
                 position: absolute;
                 top: 0;
-                left: 25px;
-                width: 55%;
+                left: var(--emc-content-left);
+                width: 100%;
                 height: 100%;
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
+                max-width: 350px;
             }
             .emc-col>div .mainImg{
                 display: block;
-                width: 60%;
+                width: 55%;
+                max-width: 320px;
                 height: auto;
                 margin-left: auto;
             }
@@ -372,79 +512,36 @@
                 position: relative;
                 top: 0;
                 left: 0;
-                width: calc(100% - 40px);
+                width: 100%;
                 background: none;
                 border-radius: 0;
                 padding: 0;
-                font-size: 36px;
+                font-size: var(--fs-emc-title);
                 font-weight: bold;
                 color: #222222;
                 text-align: left;
+                line-height: 1.2;
             }
             .emc-col>div .text{
                 display: block;
                 margin: 0;
-                font-size: 32px;
+                font-size: var(--fs-emc-text);
                 color: #BE8947;
                 text-align: left;
-                margin-bottom: 40px;
+                margin-bottom: var(--emc-text-gap);
+                line-height: 1.25;
             }
             .emc-col>div .smallImg{
                 display: block;
-                width: 115px;
-                height: 115px;
+                width: var(--emc-small-size);
+                height: var(--emc-small-size);
                 object-fit: cover;
                 border-radius: 8px;
-                box-sizing: border-box;
-            }
-            .section-verify{
-                display: flex;
-                aspect-ratio: 1200 / 336;
-            }
-            .section-verify .kb-img{
-                width: 50%;
-                padding-top: 0;
-            }
-            .section-verify .kb-img img{
-                object-position: center center;
-            }
-            .section-verify .kb-content{
-                width: 50%;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                padding: 16px 20px 24px;
-            }
-            .section-verify .kb-steps{
-                width: 100%;
-                margin-top: 18px;
-            }
-            .section-verify .kb-num{
-                width: 100px;
-                aspect-ratio: 1;
-            }
-            .section-verify .kb-num span{
-                font-size: 48px;
-            }
-            .section-verify .kb-step .title{
-                font-size: 24px;
-                font-weight: 500;
-            }
-            .section-verify .kb-step .text{
-                margin-top: 8px;
-                font-size: 24px;
-            }
-            .section-verify .kb-button{
-                margin-top: 26px;
             }
             .section-kb .kb-list{
                 grid-template-columns: 397fr 362fr 397fr;
                 grid-template-rows: auto auto;
-                gap: 20px;
-            }
-            .section-kb .kb-card .title{
-                bottom: 18px;
-                font-size: 28px;
+                gap: var(--kb-gap);
             }
             .section-kb .kb-card--popup,.section-kb .kb-card--colors,.section-kb .kb-card--private,.section-kb .kb-card--video{
                 aspect-ratio: 397 / 260;
@@ -462,9 +559,8 @@
                 grid-row: 1 / span 2;
             }
             .section-kb .kb-card--guide .title{
-                bottom: 26px;
-                padding: 0 36px;
-                box-sizing: border-box;
+                bottom: var(--kb-guide-bottom);
+                padding: 0 var(--kb-guide-pad-x);
             }
             .section-kb .kb-card--video{
                 grid-column: 3;
@@ -474,16 +570,19 @@
                 grid-column: 3;
                 grid-row: 2;
             }
-            .section-about::before{
-                bottom: 0;
+            .about-content::before{
                 height: 80%;
             }
             .section-about .about-head{
-                padding: 45px 0 25px;
+                padding: var(--about-head-pt) 0 var(--about-head-pb);
+            }
+            .section-about .about-title{
+                font-size: var(--fs-about-title);
+                margin-bottom: var(--about-title-gap);
             }
             .section-about .about-line{
-                width: 110px;
-                margin-top: 7px;
+                width: var(--about-line-w);
+                margin-top: var(--about-line-gap);
             }
             .section-about .about-body{
                 flex-direction: row;
@@ -498,111 +597,86 @@
             }
             .section-about .about-text{
                 width: 50%;
-                padding: 55px;
-                box-sizing: border-box;
+                padding: var(--about-text-pad-v) var(--about-text-pad-h);
             }
             .section-about .about-text p{
-                font-size: 22px;
+                font-size: var(--fs-about-p);
             }
             .section-about .about-text p+p{
-                margin-top: 8px;
+                margin-top: var(--about-p-gap);
             }
             .section-about .about-button{
-                margin-top: 19px;
+                margin-top: var(--about-btn-gap);
             }
             .section-about .about-button a{
-                font-size: 32px;
-                line-height: 60px;
-                padding: 0 24px;
-            }
-            .section-faq{
-                padding: 22px 40px 40px;
-            }
-            .section-faq .home-title{
-                margin-bottom: 50px;
-            }
-            .section-faq .faq-list{
-                grid-template-columns: repeat(2, 1fr);
-                grid-template-rows: repeat(3, auto);
-                grid-auto-flow: column;
-                column-gap: 0;
-                row-gap: 40px;
-                max-width: 1640px;
-            }
-            .section-faq .faq-list .uk-accordion-title{
-                font-size: 30px;
-                cursor: pointer;
-            }
-            .section-faq .faq-list .uk-accordion-content{
-                font-size: 22px;
-            }
-            .home-page.icon-list{
-                margin-top: 30px;
-                text-align: left;
-            }
-            .icon-list .title{
-                font-size: 30px;
-            }
-            .icon-list .text{
-                font-size: 24px;
-                line-height: 30px;
-            }
-            .icon-list .text br{
-                display: none;
-            }
-            .icon-list img{
-                width: 95px;
-                margin-right: 8px;
-            }
-            .icon-list .uk-dotnav{
-                margin-top: 60px;
-                margin-bottom: 60px;
-            }
-            .section-vhts .home-button{
-                margin-top: 40px;
-            }
-            .home-title{
-                font-size: 48px;
-                margin-bottom: 80px;
-            }
-            .section-vhts .uk-slider-container{
-                max-width: 1140px;
-                margin: 0 auto;
-            }
-            .section-vhts .slide-col{
-                padding-left: 100px;
-            }
-            .section-vhts .uk-slider-items{
-                margin-left: -100px;
-            }
-            .section-vhts .slide-col .text{
-                font-size: 24px;;
-            }
-            .home-button a{
-                font-size: 32px;
-                padding: 10px 40px;
-            }
-            .section-verify .kb-desc{
-                font-size: 28px;
-            }
-            .section-verify .kb-title{
-                margin-bottom: 8px;
+                font-size: var(--fs-btn-sm);
+                line-height: var(--about-btn-lh);
+                padding: 0 var(--about-btn-pad-x);
             }
             .about-content>div{
                 max-width: 1640px;
                 margin: auto;
             }
-            .section-verify .kb-button a{
-                font-size: 32px;
-                line-height: 60px;
-                padding: 0 40px;
+            .section-faq .faq-list{
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, auto);
+                grid-auto-flow: column;
+                column-gap: var(--faq-col-gap);
+                row-gap: var(--faq-row-gap);
+                max-width: 1640px;
             }
-            .section-about .about-head{
-                padding: 48px 0 20px;
+            .icon-list .text br{
+                display: none;
             }
-            .section-about .about-title{
-                font-size: 32px;
-                margin-bottom: 20px;
+            .section-vhts .uk-slider-container{
+                max-width: 1140px;
+                margin: 0 auto;
+            }
+        }
+
+        /* 960px+：与 UIkit @m 断点对齐，图标条横排、认证区分栏且高度自适应 */
+        @media screen and (min-width: 960px){
+            .home-page.icon-list{
+                text-align: left;
+            }
+            .icon-list img{
+                margin-right: clamp(6px, calc(0.61px + 0.77vw), 10px);
+            }
+            .section-verify{
+                display: flex;
+                min-height: clamp(280px, 22vw, 420px);
+            }
+            .section-verify .kb-img{
+                width: 50%;
+                padding-top: 0;
+            }
+            .section-verify .kb-img img{
+                object-position: center center;
+            }
+            .section-verify .kb-content{
+                width: 50%;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                padding: var(--verify-pad-y) var(--verify-pad-x);
+            }
+            .section-verify .kb-steps{
+                width: 100%;
+                margin-top: var(--verify-steps-gap);
+            }
+            .section-verify .kb-step .title{
+                font-weight: 500;
+            }
+        }
+
+        /* 超小屏微调 */
+        @media screen and (max-width: 374px){
+            .section-verify .kb-step{
+                padding: 0 2px;
+            }
+            .section-faq{
+                padding-left: 16px;
+                padding-right: 16px;
             }
         }
     </style>
@@ -659,33 +733,33 @@
                         <div class="slide-col">
                             <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img2.jpg?w=315&h=398" width="315" height="398" alt="">
                             <div class="text">
-                                <p>- Easy Installation <br>
-                                - Reusable & Long-Lasting <br>
-                                - Time-Saving</p>
+                                <p>- Breathable Open-Mesh Base<br>
+                                - Natural Blending<br>
+                                - Enhanced Volume</p>
                             </div>
                         </div>
                         <div class="slide-col">
                             <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img3.jpg?w=315&h=398" width="315" height="398" alt="">
                             <div class="text">
-                                <p>- Easy Installation <br>
-                                - Reusable & Long-Lasting <br>
-                                - Time-Saving</p>
+                                <p>- Lightweight & Comfortable<br>
+                                - Non-Surgical Integration<br>
+                                - Seamless Coverage</p>
                             </div>
                         </div>
                         <div class="slide-col">
                             <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img4.jpg?w=315&h=398" width="315" height="398" alt="">
                             <div class="text">
-                                <p>- Easy Installation <br>
-                                - Reusable & Long-Lasting <br>
-                                - Time-Saving</p>
+                                <p>- Secure Attachment<br>
+                                - Seamless Coverage<br>
+                                - Natural-Looking Finish</p>
                             </div>
                         </div>
                         <div class="slide-col">
                             <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img5.jpg?w=315&h=398" width="315" height="398" alt="">
                             <div class="text">
-                                <p>- Easy Installation <br>
-                                - Reusable & Long-Lasting <br>
-                                - Time-Saving</p>
+                                <p>- Easy Clip-in Application<br>
+                                - Instant Volume<br>
+                                - Flexible & Removabl</p>
                             </div>
                         </div>
                     </div> 
@@ -707,7 +781,7 @@
         <div class="list uk-flex uk-flex-wrap">
             <div class="emc-col">
                 <div>
-                    <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-img1.jpg?w=311&h=311" alt="" width="314" height="314">
+                    <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/Hair-Extensions-jpg.png?w=320&h=400" alt="" width="320" height="400">
                     <div class="emc-content">
                         <h3 class="title">Hair Extensions</h3>
                         <p class="text">Learn more</p>
@@ -717,31 +791,31 @@
             </div>
             <div class="emc-col">
                 <div>
-                    <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-img1.jpg?w=311&h=311" alt="" width="314" height="314">
+                    <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/man.png?w=320&h=400" alt="" width="320" height="400">
                     <div class="emc-content">
-                        <h3 class="title">Hair Extensions</h3>
+                        <h3 class="title">Men’s Hair Systems</h3>
                         <p class="text">Learn more</p>
-                        <img class="smallImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-smallimg-1.png?w=155&h=155" alt="">
+                        <img class="smallImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-smallimg-2.png?w=155&h=155" alt="">
                     </div>
                 </div>
             </div>
             <div class="emc-col">
                 <div>
-                    <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-img1.jpg?w=311&h=311" alt="" width="314" height="314">
+                    <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/Accessories--1.png?w=320&h=400" alt="" width="320" height="400">
                     <div class="emc-content">
-                        <h3 class="title">Hair Extensions</h3>
+                        <h3 class="title">Accessories</h3>
                         <p class="text">Learn more</p>
-                        <img class="smallImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-smallimg-1.png?w=155&h=155" alt="">
+                        <img class="smallImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-smallimg-3.png?w=155&h=155" alt="">
                     </div>
                 </div>
             </div>
             <div class="emc-col">
                 <div>
-                    <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-img1.jpg?w=311&h=311" alt="" width="314" height="314">
+                    <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/Custom-Orders.png?w=320&h=406" alt="" width="320" height="400">
                     <div class="emc-content">
-                        <h3 class="title">Hair Extensions</h3>
+                        <h3 class="title">Custom Orders</h3>
                         <p class="text">Learn more</p>
-                        <img class="smallImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-smallimg-1.png?w=155&h=155" alt="">
+                        <img class="smallImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-smallimg-4.png?w=155&h=155" alt="">
                     </div>
                 </div>
             </div>
