@@ -12,8 +12,9 @@
         *,p,h3{
             margin: 0;
         }
-        .icon-list{
+        .home-page.icon-list{
             text-align: center;
+            margin-top: 15px;
         }
         .icon-list img{
             width: 44px;
@@ -30,10 +31,14 @@
             line-height: 12px;
         }
         /*  */
+        .home-page{
+            margin-top: 50px;
+        }
         .home-title{
             font-size: 22px;
             font-weight: bold;
             text-align: center;
+            margin-bottom: 30px;
         }
         .home-button a{
             background-color: #000000;
@@ -47,7 +52,7 @@
             margin-left: -27px;
         }
         .section-vhts .slide-col{
-            margin-left: 27px;
+            padding-left: 27px;
         }
         .section-vhts .slide-col .text{
             font-size: 12px;
@@ -88,6 +93,517 @@
         }
         .emc-col>div .text,.emc-col>div .smallImg{
             display: none;
+        }
+        /*  */
+        .section-verify{
+            padding-left: 0;
+            padding-right: 0;
+        }
+        .section-verify .kb-img{
+            position: relative;
+            padding-top: 44%;
+            overflow: hidden;
+        }
+        .section-verify .kb-img img{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+        }
+        .section-verify .kb-content{
+            background-color: #222222;
+            color: #fff;
+            text-align: center;
+            padding: 24px 16px 24px;
+        }
+        .section-verify .kb-title{
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        .section-verify .kb-desc{
+            font-size: 14px;
+        }
+        .section-verify .kb-steps{
+            display: flex;
+            margin-top: 20px;
+        }
+        .section-verify .kb-step{
+            flex: 1;
+            min-width: 0;
+        }
+        .section-verify .kb-num{
+            width: 50px;
+            aspect-ratio: 1;
+            margin: 0 auto;
+            border-radius: 50%;
+            background-color: #AE8D4E;
+            color: #222222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .section-verify .kb-num span{
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .section-verify .kb-step .title{
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #fff;
+        }
+        .section-verify .kb-step .text{
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .section-verify .kb-button{
+            margin-top: 32px;
+        }
+        .section-verify .kb-button a{
+            display: inline-block;
+            background-color: #fff;
+            color: #000;
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 30px;
+            padding: 0 8px;
+            text-decoration: none;
+        }
+        /*  */
+        .section-kb .kb-list{
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: auto auto auto;
+            gap: 10px;
+        }
+        .section-kb .kb-card{
+            position: relative;
+            overflow: hidden;
+        }
+        .section-kb .kb-card img{
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .section-kb .kb-card .title{
+            position: absolute;
+            left: 0;
+            bottom: 18px;
+            width: 100%;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 0 1px 4px rgba(0,0,0,.4);
+        }
+        .section-kb .kb-card--popup{
+            grid-column: 1;
+            grid-row: 1;
+            aspect-ratio: 213 / 126;
+        }
+        .section-kb .kb-card--colors{
+            grid-column: 1;
+            grid-row: 2;
+            aspect-ratio: 213 / 110;
+        }
+        .section-kb .kb-card--private{
+            grid-column: 1;
+            grid-row: 3;
+            aspect-ratio: 213 / 128;
+        }
+        .section-kb .kb-card--guide{
+            grid-column: 2;
+            grid-row: 1 / span 2;
+        }
+        .section-kb .kb-card--video{
+            grid-column: 2;
+            grid-row: 3;
+            aspect-ratio: 213 / 128;
+        }
+        /*  */
+        .about-content{
+            position: relative;
+        }
+        .about-content::before{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: url("https://img-va.myshopline.com/image/store/2010978686/1690851318558/bg01.jpeg?w=1920&h=379") center center / cover no-repeat;
+        }
+        .about-content>div{
+            position: relative;
+        }
+        .section-about .about-title{
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .section-about .about-head {
+            padding: 30px 0 15px;
+            text-align: center;
+            color: #fff;
+        }
+        .section-about .about-line{
+            width: 80px;
+            border-top: 1px solid #fff;
+            margin: 12px auto 0;
+        }
+        .section-about .about-body{
+            display: flex;
+            flex-direction: column;
+        }
+        .section-about .about-video{
+            aspect-ratio: 270 / 184;
+            background-color: #000;
+            overflow: hidden;
+        }
+        .section-about .about-video>div,.section-about .about-video a{
+            display: block;
+            width: 100%;
+        }
+        .section-about .about-video img{
+            display: block;
+            width: 100%;
+            aspect-ratio: 270 / 184;
+            object-fit: cover;
+        }
+        .section-about .about-text{
+            background-color: #FFF8EE;
+            padding: 32px 22px 26px;
+            text-align: center;
+        }
+        .section-about .about-text p{
+            font-size: 13px;
+            color: #222222;
+            text-align: left;
+        }
+        .section-about .about-text p+p{
+            margin-top: 12px;
+        }
+        .section-about .about-button{
+            margin-top: 23px;
+        }
+        .section-about .about-button a{
+            display: inline-block;
+            background-color: #222222;
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 23px;
+            padding: 0 20px;
+            text-decoration: none;
+        }
+        /*  */
+        .section-faq{
+            background-color: #FFF8EE;
+            padding: 36px 39px 45px;
+        }
+        .section-faq .faq-list{
+            display: grid;
+            grid-template-columns: 1fr;
+            row-gap: 20px;
+            padding: 0;
+            list-style: none;
+        }
+        .section-faq .faq-list>li{
+            margin-top: 0;
+        }
+        .section-faq .faq-list .uk-accordion-title{
+            display: block;
+            font-size: 16px;
+            color: #222222;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .section-faq .faq-list .uk-accordion-title::before{
+            display: none;
+        }
+        .section-faq .faq-list .uk-accordion-content{
+            display: none !important;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555555;
+        }
+        .section-faq .faq-list > li.faq-open > .uk-accordion-content{
+            display: block !important;
+        }
+        @media screen and (min-width: 768px){
+            .home-page{
+                margin-top: 80px;
+            }
+            .section-emc .list{
+                max-width: 1200px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+            }
+            .emc-col{
+                width: auto;
+                margin-left: 0;
+            }
+            .emc-col>div{
+                background-color: #FFF8EE;
+            }
+            .emc-col>div .emc-content{
+                position: absolute;
+                top: 0;
+                left: 25px;
+                width: 55%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .emc-col>div .mainImg{
+                display: block;
+                width: 60%;
+                height: auto;
+                margin-left: auto;
+            }
+            .emc-col>div .title{
+                position: relative;
+                top: 0;
+                left: 0;
+                width: calc(100% - 40px);
+                background: none;
+                border-radius: 0;
+                padding: 0;
+                font-size: 36px;
+                font-weight: bold;
+                color: #222222;
+                text-align: left;
+            }
+            .emc-col>div .text{
+                display: block;
+                margin: 0;
+                font-size: 32px;
+                color: #BE8947;
+                text-align: left;
+                margin-bottom: 40px;
+            }
+            .emc-col>div .smallImg{
+                display: block;
+                width: 115px;
+                height: 115px;
+                object-fit: cover;
+                border-radius: 8px;
+                box-sizing: border-box;
+            }
+            .section-verify{
+                display: flex;
+                aspect-ratio: 1200 / 336;
+            }
+            .section-verify .kb-img{
+                width: 50%;
+                padding-top: 0;
+            }
+            .section-verify .kb-img img{
+                object-position: center center;
+            }
+            .section-verify .kb-content{
+                width: 50%;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                padding: 16px 20px 24px;
+            }
+            .section-verify .kb-steps{
+                width: 100%;
+                margin-top: 18px;
+            }
+            .section-verify .kb-num{
+                width: 100px;
+                aspect-ratio: 1;
+            }
+            .section-verify .kb-num span{
+                font-size: 48px;
+            }
+            .section-verify .kb-step .title{
+                font-size: 24px;
+                font-weight: 500;
+            }
+            .section-verify .kb-step .text{
+                margin-top: 8px;
+                font-size: 24px;
+            }
+            .section-verify .kb-button{
+                margin-top: 26px;
+            }
+            .section-kb .kb-list{
+                grid-template-columns: 397fr 362fr 397fr;
+                grid-template-rows: auto auto;
+                gap: 20px;
+            }
+            .section-kb .kb-card .title{
+                bottom: 18px;
+                font-size: 28px;
+            }
+            .section-kb .kb-card--popup,.section-kb .kb-card--colors,.section-kb .kb-card--private,.section-kb .kb-card--video{
+                aspect-ratio: 397 / 260;
+            }
+            .section-kb .kb-card--colors{
+                grid-column: 1;
+                grid-row: 1;
+            }
+            .section-kb .kb-card--popup{
+                grid-column: 1;
+                grid-row: 2;
+            }
+            .section-kb .kb-card--guide{
+                grid-column: 2;
+                grid-row: 1 / span 2;
+            }
+            .section-kb .kb-card--guide .title{
+                bottom: 26px;
+                padding: 0 36px;
+                box-sizing: border-box;
+            }
+            .section-kb .kb-card--video{
+                grid-column: 3;
+                grid-row: 1;
+            }
+            .section-kb .kb-card--private{
+                grid-column: 3;
+                grid-row: 2;
+            }
+            .section-about::before{
+                bottom: 0;
+                height: 80%;
+            }
+            .section-about .about-head{
+                padding: 45px 0 25px;
+            }
+            .section-about .about-line{
+                width: 110px;
+                margin-top: 7px;
+            }
+            .section-about .about-body{
+                flex-direction: row;
+                margin: 0 auto;
+            }
+            .section-about .about-video{
+                width: 50%;
+                aspect-ratio: auto;
+            }
+            .section-about .about-video img{
+                aspect-ratio: 378 / 212;
+            }
+            .section-about .about-text{
+                width: 50%;
+                padding: 55px;
+                box-sizing: border-box;
+            }
+            .section-about .about-text p{
+                font-size: 22px;
+            }
+            .section-about .about-text p+p{
+                margin-top: 8px;
+            }
+            .section-about .about-button{
+                margin-top: 19px;
+            }
+            .section-about .about-button a{
+                font-size: 32px;
+                line-height: 60px;
+                padding: 0 24px;
+            }
+            .section-faq{
+                padding: 22px 40px 40px;
+            }
+            .section-faq .home-title{
+                margin-bottom: 50px;
+            }
+            .section-faq .faq-list{
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, auto);
+                grid-auto-flow: column;
+                column-gap: 0;
+                row-gap: 40px;
+                max-width: 1640px;
+            }
+            .section-faq .faq-list .uk-accordion-title{
+                font-size: 30px;
+                cursor: pointer;
+            }
+            .section-faq .faq-list .uk-accordion-content{
+                font-size: 22px;
+            }
+            .home-page.icon-list{
+                margin-top: 30px;
+                text-align: left;
+            }
+            .icon-list .title{
+                font-size: 30px;
+            }
+            .icon-list .text{
+                font-size: 24px;
+                line-height: 30px;
+            }
+            .icon-list .text br{
+                display: none;
+            }
+            .icon-list img{
+                width: 95px;
+                margin-right: 8px;
+            }
+            .icon-list .uk-dotnav{
+                margin-top: 60px;
+                margin-bottom: 60px;
+            }
+            .section-vhts .home-button{
+                margin-top: 40px;
+            }
+            .home-title{
+                font-size: 48px;
+                margin-bottom: 80px;
+            }
+            .section-vhts .uk-slider-container{
+                max-width: 1140px;
+                margin: 0 auto;
+            }
+            .section-vhts .slide-col{
+                padding-left: 100px;
+            }
+            .section-vhts .uk-slider-items{
+                margin-left: -100px;
+            }
+            .section-vhts .slide-col .text{
+                font-size: 24px;;
+            }
+            .home-button a{
+                font-size: 32px;
+                padding: 10px 40px;
+            }
+            .section-verify .kb-desc{
+                font-size: 28px;
+            }
+            .section-verify .kb-title{
+                margin-bottom: 8px;
+            }
+            .about-content>div{
+                max-width: 1640px;
+                margin: auto;
+            }
+            .section-verify .kb-button a{
+                font-size: 32px;
+                line-height: 60px;
+                padding: 0 40px;
+            }
+            .section-about .about-head{
+                padding: 48px 0 20px;
+            }
+            .section-about .about-title{
+                font-size: 32px;
+                margin-bottom: 20px;
+            }
         }
     </style>
 </head>
@@ -131,7 +647,7 @@
             <div class="uk-position-relative">
 
                 <div class="uk-slider-container">
-                    <div class="uk-slider-items uk-child-width-1-2 uk-child-width-1-3@s uk-child-width-1-4@m">
+                    <div class="uk-slider-items uk-child-width-1-2 uk-child-width-1-3@s">
                         <div class="slide-col">
                             <img src="https://img-va.myshopline.com/image/store/1690851318558/vhts-img1.jpg?w=315&h=398" width="315" height="398" alt="">
                             <div class="text">
@@ -192,49 +708,182 @@
             <div class="emc-col">
                 <div>
                     <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-img1.jpg?w=311&h=311" alt="" width="314" height="314">
-                    <div>
+                    <div class="emc-content">
                         <h3 class="title">Hair Extensions</h3>
                         <p class="text">Learn more</p>
-                        <img class="smallImg" src="" alt="">
+                        <img class="smallImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-smallimg-1.png?w=155&h=155" alt="">
                     </div>
                 </div>
             </div>
             <div class="emc-col">
                 <div>
                     <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-img1.jpg?w=311&h=311" alt="" width="314" height="314">
-                    <div>
+                    <div class="emc-content">
                         <h3 class="title">Hair Extensions</h3>
                         <p class="text">Learn more</p>
-                        <img class="smallImg" src="" alt="">
+                        <img class="smallImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-smallimg-1.png?w=155&h=155" alt="">
                     </div>
                 </div>
             </div>
             <div class="emc-col">
                 <div>
                     <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-img1.jpg?w=311&h=311" alt="" width="314" height="314">
-                    <div>
+                    <div class="emc-content">
                         <h3 class="title">Hair Extensions</h3>
                         <p class="text">Learn more</p>
-                        <img class="smallImg" src="" alt="">
+                        <img class="smallImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-smallimg-1.png?w=155&h=155" alt="">
                     </div>
                 </div>
             </div>
             <div class="emc-col">
                 <div>
                     <img class="mainImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-img1.jpg?w=311&h=311" alt="" width="314" height="314">
-                    <div>
+                    <div class="emc-content">
                         <h3 class="title">Hair Extensions</h3>
                         <p class="text">Learn more</p>
-                        <img class="smallImg" src="" alt="">
+                        <img class="smallImg" src="https://img-va.myshopline.com/image/store/1690851318558/emc-smallimg-1.png?w=155&h=155" alt="">
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="home-page uk-container section-kb">
-
+    <div class="home-page section-verify">
+        <div class="kb-img">
+            <img src="https://img-va.myshopline.com/image/store/1690851318558/ChatGPT-Image-2026-8-26-19-01-52-1.png?w=750&h=328" alt="" width="750" height="328">
+        </div>
+        <div class="kb-content">
+            <h2 class="home-title kb-title">Get Verified in Minutes</h2>
+            <p class="kb-desc">Exclusively for Hair professions— apply to unlock wholesale benefits</p>
+            <div class="kb-steps">
+                <div class="kb-step">
+                    <div class="kb-num"><span>1</span></div>
+                    <h3 class="title">Apply</h3>
+                    <p class="text">Easy application<br>&amp; quick approval</p>
+                </div>
+                <div class="kb-step">
+                    <div class="kb-num"><span>2</span></div>
+                    <h3 class="title">Order</h3>
+                    <p class="text">Exclusive wholesale<br>pricing &amp; flexible MOQs</p>
+                </div>
+                <div class="kb-step">
+                    <div class="kb-num"><span>3</span></div>
+                    <h3 class="title">Receive</h3>
+                    <p class="text">In-stock products<br>&amp; fast shipping</p>
+                </div>
+            </div>
+            <div class="kb-button">
+                <a href="">APPLY FOR WHOLESALE</a>
+            </div>
+        </div>
     </div>
+
+    <div class="home-page uk-container section-kb">
+        <h2 class="home-title">Knowledge Base</h2>
+        <div class="kb-list">
+            <div class="kb-card kb-card--popup">
+                <img src="https://img-va.myshopline.com/image/store/1690851318558/kb-img2.jpg?w=397&h=260" alt="" width="397" height="260">
+                <h3 class="title">POP-UP EVENT</h3>
+            </div>
+            <div class="kb-card kb-card--colors">
+                <img src="https://img-va.myshopline.com/image/store/1690851318558/kb-img1.jpg?w=397&h=260" alt="" width="397" height="260">
+                <h3 class="title">HAIR COLORS</h3>
+            </div>
+            <div class="kb-card kb-card--private">
+                <img src="https://img-va.myshopline.com/image/store/1690851318558/kb-img5.jpg?w=397&h=260" alt="" width="397" height="260">
+                <h3 class="title">PRIVATE LABEL</h3>
+            </div>
+            <div class="kb-card kb-card--guide">
+                <img src="https://img-va.myshopline.com/image/store/1690851318558/kb-img3.jpg?w=362&h=540" alt="" width="362" height="540">
+                <h3 class="title">HAIR TOPPERS GUIDE</h3>
+            </div>
+            <div class="kb-card kb-card--video">
+                <img src="https://img-va.myshopline.com/image/store/1690851318558/kb-img4.jpg?w=397&h=265" alt="" width="397" height="260">
+                <h3 class="title">TUTORIAL VIDEOS</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-page section-about">
+        <h2 class="home-title">About Goodyard Hair Factory</h2>
+        <div class="about-content">
+            <div class="about-head">
+                <h2 class="about-title">ABOUT GOODYARD</h2>
+                <div class="about-line"></div>
+            </div>
+            <div class="uk-container">
+                <div class="about-body">
+                    <div class="about-video">
+                        <div uk-lightbox="" class="uk-first-column">
+                            <a href="https://www.youtube.com/watch?v=tPjVPn7J11Q" data-attrs="width: 1280; height: 720;" data-caption="YouTube" role="button">
+                                <img loading="lazy" src="https://img-va.myshopline.com/image/store/2010978686/1690851318558/img01_27.jpg?w=603&amp;h=339" alt="ABOUT GOODYARD" width="603" height="339">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <p>Since 1984, Goodyard Hair has been a professional hair manufacturer and wholesale supplier, specializing in wholesale hair toppers, hair extensions, wigs and hair systems.</p>
+                        <p>From raw hair selection and base construction to skilled hand-tied craftsmanship and rigorous quality inspections, we carefully control every stage of production. With production facilities in China and Bangladesh and over 300 production employees, our extensive manufacturing experience enables us to meet the high standards of luxury salons and hair brands.</p>
+                        <div class="about-button">
+                            <a href="">APPLY FOR WHOLESALE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-page section-faq">
+        <h2 class="home-title faq-title">FAQ</h2>
+        <ul class="faq-list uk-container" k-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#">How to apply for an exclusive wholesale price?</a>
+                <div class="uk-accordion-content">
+                    <p>Click APPLY FOR WHOLESALE and complete the registration form with your business details. Our team reviews applications within 1–2 business days and unlocks exclusive wholesale pricing once your account is verified.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#">Do you offer custom orders?</a>
+                <div class="uk-accordion-content">
+                    <p>Yes. We support custom colors, lengths, densities, base sizes, and packaging for qualified wholesale partners. Share your specifications with our team and we will confirm feasibility, samples, and lead time.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#">Can I get the discount when I order in bulk?</a>
+                <div class="uk-accordion-content">
+                    <p>Yes. Tiered volume discounts apply to bulk orders, and long-term partners can receive additional pricing benefits. Contact your account manager for a tailored quote.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#">Where are you located and how do we visit your factory?</a>
+                <div class="uk-accordion-content">
+                    <p>Our production facilities are located in China and Bangladesh. Factory visits are welcome by appointment—please contact us in advance so we can arrange a tour and meeting.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#">Can I get a discount for first order?</a>
+                <div class="uk-accordion-content">
+                    <p>Approved new wholesale accounts receive introductory pricing on their first order. Ask our team about current promotions when your application is approved.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#">Do you offer drop-shipping or private labeling options?</a>
+                <div class="uk-accordion-content">
+                    <p>Yes. We provide private labeling and custom packaging, and can discuss drop-shipping solutions for eligible partners. Let us know your requirements and we will outline the options.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        var faqItems = document.querySelectorAll('.section-faq .faq-list > li');
+        faqItems.forEach(function (item) {
+            item.querySelector('.uk-accordion-title').addEventListener('click', function (e) {
+                e.preventDefault();
+                var open = !item.classList.contains('faq-open');
+                faqItems.forEach(function (i) { i.classList.toggle('faq-open', i === item && open); });
+            });
+        });
+    </script>
 
 </body>
 </html>
